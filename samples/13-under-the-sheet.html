@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, under the sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#cfd8dc;--ink:#1d2a30;--face:"Hanken Grotesk",sans-serif}body{background:var(--bg);color:var(--ink);font:400 19px/1.45 var(--face)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+.top{position:fixed;z-index:3;inset:0 0 auto;padding:clamp(18px,2.6vw,40px);pointer-events:none}.top a{pointer-events:auto}
+main{position:relative;pointer-events:none;z-index:2}section{height:150vh}section:last-child{height:100vh;height:100dvh}
+.in{position:sticky;top:0;height:100vh;height:100dvh;padding:clamp(18px,2.6vw,40px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.in p{font-size:clamp(20px,1.9vw,30px);line-height:1.24;max-width:30ch;text-wrap:balance}.in a{pointer-events:auto}.in .links{margin-top:14px;font-size:19px}
+#pull{position:fixed;z-index:4;right:clamp(18px,2.6vw,40px);bottom:clamp(18px,2.6vw,40px);background:none;border:0;padding:8px 0;font-weight:600;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:2px}
+@media(max-width:700px){.in{padding-bottom:84px}}
+</style><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script></head><body>
+<canvas id="c" aria-hidden="true"></canvas><h1 class="vh">Pratham Modi</h1><div class="top"><span>Pratham Modi, backend engineer</span><a href="mailto:prathammodi001@gmail.com">Email me</a></div>
+<main>
+<section data-w="MODI"><div class="in"><p>The best backend is the one nobody sees. Pull the sheet if you want to look.</p></div></section>
+<section data-w="2M+"><div class="in"><p>People on the national learning platform I work on at C3iHub, IIT Kanpur. Up 99.9% of the time.</p></div></section>
+<section data-w="DEPLOY"><div class="in"><p>DeployMind shows new code to 10% of people before the full unveiling. <a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></section>
+<section data-w="APEX"><div class="in"><p>Apex spots the same invoice whatever it's wearing, and pays it once. Hackathon winner, 2024. <a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></section>
+<section data-w="BRIDGE"><div class="in"><p>ContextBridge: two AI assistants, both able to see under the sheet. <a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></section>
+<section data-w="HELLO"><div class="in"><div><p>Playpower Labs before this, and a 9.20 at PDEU before that. What's next is still covered.</p><div class="links"><a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a></div></div></div></section>
+</main><button id="pull">Pull the sheet</button>
+<script type="module">
+import * as T from 'three';import {FontLoader} from 'three/addons/loaders/FontLoader.js';import {TextGeometry} from 'three/addons/geometries/TextGeometry.js';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,secs=[...document.querySelectorAll('section')],B=document.getElementById('pull');
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,alpha:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,80);
+S.add(new T.HemisphereLight('#f4f8ff','#aebcc6',1.5));const sun=new T.DirectionalLight('#fff3e2',2.7);sun.position.set(-9,5.2,-3.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-9,right:9,top:7,bottom:-7,near:1,far:26});sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sun.shadow.radius=5;S.add(sun);
+const floor=new T.Mesh(new T.PlaneGeometry(60,60).rotateX(-Math.PI/2),new T.ShadowMaterial({opacity:.28,color:'#1d2a30'}));floor.receiveShadow=true;S.add(floor);
+const font=await new FontLoader().loadAsync('https://unpkg.com/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json');
+const HX=9.6,HZ=5.2,HR=32,FW=Math.round(HX*2*HR/2),FH=Math.round(HZ*2*HR/2),field=new Float32Array(FW*FH);// height map the cloth rests on
+const cols=['#ff4b2b','#ffc021','#1667ff','#0c9b62','#ff7fb0','#7a2bd0'],letters=new T.Group();S.add(letters);
+function word(w){letters.clear();const size=2.5;let x=0;const ms=[...w].map((ch,i)=>{const ge=new TextGeometry(ch,{font,size,height:.5,curveSegments:10,bevelEnabled:true,bevelSize:.05,bevelThickness:.06,bevelSegments:4});ge.computeBoundingBox();const b=ge.boundingBox;ge.translate(-b.min.x,-(b.min.y+b.max.y)/2*(ch==='+'?1:0)-(ch==='+'?0:size*.5),0);const m=new T.Mesh(ge,new T.MeshStandardMaterial({color:cols[i%6],roughness:.35}));m.rotation.x=-Math.PI/2;m.position.x=x;x+=b.max.x-b.min.x+.24;m.castShadow=m.receiveShadow=true;letters.add(m);return m});x-=.24;const k=Math.min(1.25,7.7/x);ms.forEach(m=>{m.position.x=(m.position.x-x/2)*k;m.scale.set(k,k,1)});
+ // rasterise the real outlines from above, then soften the edge so cloth slides over it
+ const c=document.createElement('canvas');c.width=FW;c.height=FH;const g=c.getContext('2d',{willReadFrequently:true});g.filter='blur(1.2px)';g.fillStyle='#fff';const px=v=>(v+HX/2)*HR*1,pz=v=>(v+HZ/2)*HR;
+ [...w].forEach((ch,i)=>{const m=ms[i],b0=m.geometry.boundingBox;const shapes=font.generateShapes(ch,size);const tmp=new T.ShapeGeometry(shapes);tmp.computeBoundingBox();const tb=tmp.boundingBox,ox=-tb.min.x,oy=ch==='+'?-(tb.min.y+tb.max.y)/2:-size*.5;g.beginPath();const ring=p=>p.forEach((q,j)=>g[j?'lineTo':'moveTo'](px(m.position.x+(q.x+ox)*k),pz(-(q.y+oy)*k)));shapes.forEach(s=>{const e=s.extractPoints(10);ring(e.shape);g.closePath();e.holes.forEach(h=>{ring(h);g.closePath()})});g.fill('evenodd');g.strokeStyle='#fff';g.lineWidth=.24*HR;g.lineJoin='round';g.stroke()});
+ const d=g.getImageData(0,0,FW,FH).data;for(let i=0;i<field.length;i++)field[i]=d[i*4+3]/255*.76}
+const hAt=(x,z)=>{const u=(x+HX/2)*HR,v=(z+HZ/2)*HR;if(u<0||v<0||u>=FW-1||v>=FH-1)return 0;const i=u|0,j=v|0,a=u-i,b=v-j,o=j*FW+i;return(field[o]*(1-a)+field[o+1]*a)*(1-b)+(field[o+FW]*(1-a)+field[o+FW+1]*a)*b};
+// cloth: plain verlet grid
+const NX=120,NZ=64,CW=9.5,CD=5,dx=CW/(NX-1),dz=CD/(NZ-1),n=NX*NZ,P=new Float32Array(n*3),Q=new Float32Array(n*3);
+const ge=new T.PlaneGeometry(1,1,NX-1,NZ-1);ge.setAttribute('position',new T.BufferAttribute(P,3).setUsage(T.DynamicDrawUsage));
+const cloth=new T.Mesh(ge,new T.MeshStandardMaterial({color:'#ffffff',roughness:.92,side:T.DoubleSide}));cloth.castShadow=cloth.receiveShadow=true;cloth.frustumCulled=false;S.add(cloth);
+function drop(h){for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const o=(j*NX+i)*3,x=i*dx-CW/2,z=j*dz-CD/2;P[o]=x;P[o+1]=h+.14*Math.sin(x*1.7+z)+.1*Math.cos(z*2.3-x);P[o+2]=z;Q[o]=P[o]+.004*Math.sin(z*3);Q[o+1]=P[o+1];Q[o+2]=P[o+2]}gone=false}
+let gone=false,whisk=0,held=-1,tgt=new T.Vector3(),want=0,cur=-1,off=false;
+const link=(a,b,r)=>{const A=a*3,C=b*3,x=P[C]-P[A],y=P[C+1]-P[A+1],z=P[C+2]-P[A+2],l=Math.sqrt(x*x+y*y+z*z)+1e-6,k=(l-r)/l*.5;P[A]+=x*k;P[A+1]+=y*k;P[A+2]+=z*k;P[C]-=x*k;P[C+1]-=y*k;P[C+2]-=z*k},dg=Math.hypot(dx,dz);
+function step(){for(let i=0;i<n;i++){const o=i*3;for(let a=0;a<3;a++){const v=(P[o+a]-Q[o+a])*.985;Q[o+a]=P[o+a];P[o+a]+=v}P[o+1]-=.0027}
+ for(let it=0;it<5;it++){for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const k=j*NX+i;if(i<NX-1)link(k,k+1,dx);if(j<NZ-1)link(k,k+NX,dz);if(it%3===0&&i<NX-1&&j<NZ-1){link(k,k+NX+1,dg);link(k+1,k+NX,dg)}}
+  if(whisk>0)for(let j=0;j<NZ;j+=1){const o=(j*NX+NX-1)*3,t=whisk;P[o]=CW/2+t*t*11;P[o+1]=.3+Math.sin(Math.min(1,t*1.3)*1.6)*3.4;P[o+2]+=(-(P[o+2])*.02)}
+  if(held>=0){const hx=held%NX,hz=held/NX|0;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++){const i=hx+a,j=hz+b;if(i<0||j<0||i>=NX||j>=NZ)continue;const o=(j*NX+i)*3;P[o]+=(tgt.x+a*dx*.7-P[o])*.5;P[o+1]+=(tgt.y-P[o+1])*.5;P[o+2]+=(tgt.z+b*dz*.7-P[o+2])*.5}}}
+ for(let i=0;i<n;i++){const o=i*3,h=hAt(P[o],P[o+2])+.035;if(P[o+1]<h){P[o+1]=h;Q[o+1]=h;const fr=whisk>0||held>=0?.25:.6;Q[o]+=(P[o]-Q[o])*fr;Q[o+2]+=(P[o+2]-Q[o+2])*fr}}}
+const pull=()=>{if(gone){drop(1.6);off=false;B.textContent='Pull the sheet'}else if(!whisk){whisk=.001;off=true;B.textContent='Put it back'}};B.onclick=pull;
+const ray=new T.Raycaster(),pt=new T.Vector2(),pl=new T.Plane(new T.Vector3(0,1,0),-1.5),hit=new T.Vector3(),cv=R.domElement,aim=e=>{pt.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(pt,cam)};
+cv.onpointerdown=e=>{aim(e);if(gone||!ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.5),hit))return;let b=-1,m=.5;for(let i=0;i<n;i++){const q=Math.hypot(P[i*3]-hit.x,P[i*3+2]-hit.z);if(q<m){m=q;b=i}}if(b<0)return;held=b;cv.setPointerCapture(e.pointerId);cv.onpointermove(e)};
+cv.onpointermove=e=>{if(held<0)return;aim(e);ray.ray.intersectPlane(pl,tgt)};cv.onpointerup=cv.onpointercancel=()=>held=-1;
+const size=()=>{R.setSize(innerWidth,innerHeight,false);const a=innerWidth/innerHeight;cam.aspect=a;const k=Math.max(1,(a<1?1.3:1.62)/a);cam.position.set(0,14.2*k,8.4*k);cam.lookAt(0,0,a<1?1.2:.75);cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+word(secs[0].dataset.w);cur=0;drop(calm?.95:1.9);let acc=0,last=performance.now(),norm=0;
+R.setAnimationLoop(t=>{const dt=Math.min(.05,(t-last)/1000);last=t;let i=0;const m=scrollY+innerHeight*.5;secs.forEach((s,k)=>{if(m>=s.offsetTop)i=k});
+ if(i!==cur&&!whisk){if(!gone)whisk=.001;else{cur=i;word(secs[i].dataset.w);drop(1.5);off=false;B.textContent='Pull the sheet'}}
+ if(whisk){whisk+=dt*1.15;if(whisk>1.25){whisk=0;gone=true;for(let o=0;o<n*3;o+=3)P[o+1]=Q[o+1]=-40}}
+ cloth.visible=!gone;if(!gone){acc+=dt;let c=0;while(acc>1/75&&c++<2){step();acc-=1/75}if(c>2)acc=0;ge.attributes.position.needsUpdate=true;ge.computeVertexNormals()}R.render(S,cam)});
+</script><script src="base.js"></script></body></html>

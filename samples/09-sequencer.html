@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, playable</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Rethink+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3b0d2f;--off:#6d2a58;--c0:#ff5d4b;--c1:#ffa12b;--c2:#ffe38c;--c3:#63dcae;--c4:#7cc4ff;--c5:#ff9ed2;--pale:#fff1e4;--show:"Bowlby One",sans-serif;--read:"Rethink Sans",sans-serif;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--plum);color:var(--pale);font:400 19px/1.45 var(--read)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--pale);outline-offset:3px}
+.rig{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:22px clamp(16px,3vw,44px) 30px;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+h1{font:400 clamp(38px,4.3vw,82px)/.95 var(--show);text-wrap:balance}
+.top a{font-weight:600;white-space:nowrap}
+.grid{display:grid;grid-template-columns:clamp(74px,9vw,140px) repeat(16,minmax(0,1fr));align-items:center;justify-items:center}
+.nm{justify-self:start;font-weight:800;font-size:clamp(14px,1.35vw,20px);line-height:1.1}
+.pad{all:unset;cursor:pointer;width:100%;height:100%;min-height:34px;display:grid;place-items:center;position:relative}
+.pad i{width:min(7.4vh,4.3vw);aspect-ratio:1;border-radius:50%;background:var(--off);transform:scale(.26);transition:transform .28s var(--out),background-color .2s}
+.pad:hover i{transform:scale(.5)}.pad[aria-pressed=true] i{background:var(--c);transform:scale(.9)}
+.pad.dup i{opacity:.3}
+.pad.now i{background:var(--pale)}.pad.now[aria-pressed=true] i{transform:scale(1.22);background:var(--c);transition-duration:.04s}.pad.now.dup i{transform:scale(.9)}
+.pad:focus-visible{outline:3px solid var(--pale);outline-offset:-3px;border-radius:12px}
+.q i{border-radius:0}.tri i{clip-path:polygon(50% 4%,100% 94%,0 94%)}.dia i{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.half i{border-radius:999px 999px 0 0;clip-path:inset(0 0 42% 0)}.pill i{border-radius:0;clip-path:inset(0 26%)}
+.desk{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);gap:20px clamp(24px,4vw,70px);align-items:center;min-height:190px}
+#play{all:unset;cursor:pointer;width:138px;height:138px;border-radius:50%;background:var(--c0);color:var(--plum);display:grid;place-items:center;text-align:center;font:400 19px/1.05 var(--show);transition:transform .16s var(--out)}#play:active{transform:scale(.95)}#play:focus-visible{outline:4px solid var(--pale);outline-offset:5px}
+#play[aria-pressed=true]{background:var(--c3)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 20px}.tabs button{all:unset;cursor:pointer;font:400 clamp(21px,1.9vw,32px)/1.25 var(--show);color:#b987a6}.tabs button:hover{color:var(--pale)}.tabs button:focus-visible{outline:3px solid var(--pale)}.tabs [aria-selected=true]{color:var(--c2)}
+#txt{max-width:52ch}#txt p+p{margin-top:8px}
+.more{background:var(--c1);color:var(--plum);padding:clamp(70px,8vw,130px) clamp(16px,3vw,44px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 70px}
+.more h2,.end h2{font:400 clamp(44px,7vw,124px)/.92 var(--show);text-wrap:balance}.more p+p{margin-top:16px}.more p{font-size:21px;max-width:42ch;font-weight:600}
+.end{background:var(--c5);color:var(--plum);padding:clamp(70px,8vw,130px) clamp(16px,3vw,44px) 50px}.end .m{font:400 clamp(25px,4.5vw,80px)/1.1 var(--show);display:inline-block;margin:36px 0 26px;word-break:break-word}.links{display:flex;gap:26px;font-weight:800}
+@media(max-width:860px){.grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px 0}.nm{grid-column:1/-1;margin-top:10px}.pad i{width:38px}.desk,.more{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column-reverse}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<section class="rig"><div class="top"><h1>Pratham Modi plays the backend.</h1><a href="mailto:prathammodi001@gmail.com">Email me</a></div>
+<div class="grid" id="grid" role="group" aria-label="Step sequencer"></div>
+<div class="desk"><button id="play" aria-pressed="false">Sound on</button><div class="tabs" role="tablist" aria-label="Tracks" id="tabs"></div><div id="txt" role="tabpanel" aria-live="polite"></div></div></section>
+<section class="more"><h2>Good systems keep time.</h2><div><p>Every row is something I've really built with. Kafka carries the beat, workers clap along, Redis is always ticking, and Postgres holds the bottom end.</p><p>I learned the basics at PDEU Gandhinagar: B.Tech, 9.20 out of 10, one IEEE paper on encryption, and a win at the Decentralized AI Buildathon 2024.</p><p>Press any shape up there to change the song. You can't break it.</p></div></section>
+<section class="end"><h2>Taking requests.</h2><a class="m" href="mailto:prathammodi001@gmail.com">prathammodi001<wbr>@gmail.com</a><div class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></section>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const T=[['Kafka',''],['Workers','q'],['Redis','dia'],['Postgres','half'],['Sockets','tri'],['Grafana','pill']];
+// x = hit, o = duplicate that gets dropped (drawn faded, makes no sound)
+const b=(...r)=>r.map(s=>[...s]);
+const S=[
+{n:'C3iHub',bpm:112,bars:[b('x...x...x...x...','....x.......x..x','x.x.x.x.x.x.x.x.','x..x..x...x..x..','..x...x.x...x...','x...............'),b('x...x...x...x.x.','....x.......x...','x.x.x.xxx.x.x.xx','x..x..x...x.x...','..x...x.x..x..x.','........x.......')],
+ h:'<p>The full band. A national learning platform for 2M+ people at C3iHub, IIT Kanpur, where I\'ve been since July 2025. 99.9% uptime, 15+ services, 500K+ notifications a day.</p><p>The trick is that you only hear the song.</p>'},
+{n:'DeployMind',bpm:104,bars:[b('x.......x.......','....x.......x...','x...x...x...x...','x.....x...x.....','......x.........','................'),b('x.......x.......','....x.......x...','x...x...x...x...','x.....x...x.....','x.x...x.x.x.x.x.','................'),b('x...x...x...x...','....x.......x...','x...x...x...x...','x.....x...x.....','xxxxxxxxxxxxxxxx','x.......x.......')],
+ h:'<p>Watch the triangles. New code goes to a few people, then half, then all of them, and it drops out by itself if it\'s off key. Zero downtime, 200+ tests.</p><p><a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p>'},
+{n:'Apex',bpm:118,bars:[b('x.....x.x.......','....x.......x...','xoo.xoo.xoo.xoo.','x...x...x.....x.','................','xoo.....xoo.....')],
+ h:'<p>The faded ones are duplicates. The same invoice turns up from Gmail, WhatsApp and Drive, and only the first one makes a sound. Hackathon winner, 2024.</p><p><a href="https://github.com/PrathamModi001/apex">See the code</a></p>'},
+{n:'ContextBridge',bpm:96,bars:[b('x.......x.......','............x...','..x...x...x...x.','x.......x.......','x.xx............','........x.xx....'),b('x.......x.......','....x.......x...','..x...x...x...x.','x.......x.......','x.x.x...........','........x.x.x...')],
+ h:'<p>Triangles and pills never land together. Two AI assistants share one codebase, and each can hear what the other is doing before it comes in.</p><p><a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p>'},
+{n:'Playpower',bpm:126,bars:[b('x...x...x...x...','....x.......x...','..x...x...x...x.','..x...x...x...x.','x..x..x.x..x..x.','x.......x...x...')],
+ h:'<p>Fast and light. Live tutoring with 500+ sessions at once, each under 50 ms. Search across 100K+ documents, and pages from 3.2 seconds to 1.9. November 2024 to June 2025.</p>'}];
+const grid=$('#grid'),pads=[];
+T.forEach(([n,sh],r)=>{const l=document.createElement('div');l.className='nm';l.textContent=n;l.style.color=`var(--c${r})`;grid.append(l);pads.push([]);for(let i=0;i<16;i++){const p=document.createElement('button');p.className='pad '+sh;p.style.setProperty('--c',`var(--c${r})`);p.innerHTML='<i></i>';p.setAttribute('aria-label',`${n}, step ${i+1}`);p.onclick=()=>{const row=S[cur].bars[bar][r];row[i]=row[i]==='.'?'x':'.';draw();if(row[i]==='x'&&ac)hit(r,i,ac.currentTime)};grid.append(p);pads[r].push(p)}});
+let cur=0,bar=0,step=-1,ac=null,out,snd=false,nz;
+const draw=()=>pads.forEach((row,r)=>row.forEach((p,i)=>{const v=S[cur].bars[bar][r][i];p.setAttribute('aria-pressed',v!=='.');p.classList.toggle('dup',v==='o')}));
+const pick=i=>{cur=i;bar=0;step=-1;document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('#txt').innerHTML=S[i].h;draw()};
+S.forEach((s,i)=>{const e=document.createElement('button');e.role='tab';e.textContent=s.n;e.onclick=()=>pick(i);$('#tabs').append(e)});pick(0);
+// --- tiny synth
+const env=(v,t,a,d)=>{v.gain.setValueAtTime(a,t);v.gain.exponentialRampToValueAtTime(.0008,t+d)};
+const osc=(ty,f,t,a,d,f2)=>{const o=ac.createOscillator(),v=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.5);env(v,t,a,d);o.connect(v).connect(out);o.start(t);o.stop(t+d)};
+const noise=(t,a,d,hz,ty)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain();s.buffer=nz;f.type=ty;f.frequency.value=hz;env(v,t,a,d);s.connect(f).connect(v).connect(out);s.start(t);s.stop(t+d)};
+const sc=[0,3,5,7,10,12,15,17],note=(i,base)=>base*2**(sc[i%8]/12),bass=[0,0,0,0,3,3,-2,-2,0,0,5,5,3,3,-2,-2];
+function hit(r,i,t){[()=>osc('sine',150,t,.9,.3,44),()=>noise(t,.35,.16,1700,'bandpass'),()=>noise(t,.13,.045,8000,'highpass'),()=>osc('triangle',55*2**(bass[i]/12),t,.55,.32),()=>{osc('square',note(i*3,330),t,.07,.18);osc('sine',note(i*3,330),t,.14,.3)},()=>{osc('sine',note(i+2,660),t,.16,.9);osc('sine',note(i+2,660)*2.01,t,.05,.5)}][r]()}
+const tick=()=>{pads.forEach(r=>step>=0&&r[step].classList.remove('now'));step=(step+1)%16;if(step===0&&started){bar=(bar+1)%S[cur].bars.length;draw()}started=true;pads.forEach((p,r)=>{p[step].classList.add('now');if(snd&&S[cur].bars[bar][r][step]==='x')hit(r,step,ac.currentTime+.01)})};let started=false;
+// ponytail: setTimeout clock drifts a few ms; use AudioContext lookahead scheduling if this design is chosen
+let nx=performance.now();(function run(){const now=performance.now();if(now>=nx){if(!calm||snd)tick();nx+=60000/S[cur].bpm/4;if(now-nx>300)nx=now}setTimeout(run,Math.max(1,nx-performance.now()))})();
+const go=$('#play');go.onclick=async()=>{if(!ac){ac=new AudioContext();const c=ac.createDynamicsCompressor();out=ac.createGain();out.gain.value=.55;out.connect(c).connect(ac.destination);nz=ac.createBuffer(1,ac.sampleRate*.3,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}await ac.resume();snd=!snd;go.setAttribute('aria-pressed',snd);go.textContent=snd?'Sound off':'Sound on'};
+</script></body></html>

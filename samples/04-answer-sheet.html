@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi: answer sheet</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Sofia+Sans+Extra+Condensed:wght@500;700;900&family=Sofia+Sans+Semi+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--omr:#dd2468;--tint:#fde3ec;--paper:#fffefe;--black:#17151a;--lead:#33313b;--pen:#1a3fc4;--red:#e3170a;--big:"Sofia Sans Extra Condensed",sans-serif;--read:"Sofia Sans Semi Condensed",sans-serif;--hand:"Kalam",cursive;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--paper);color:var(--omr);font:400 20px/1.4 var(--read);padding-left:clamp(34px,5vw,84px)}
+/* timing track: the black ticks a scanner reads */
+body:before{content:"";position:absolute;left:clamp(8px,1.4vw,24px);top:0;bottom:0;width:clamp(14px,1.9vw,30px);background:repeating-linear-gradient(var(--black) 0 9px,transparent 9px 27px)}
+body{position:relative}
+a{color:inherit;text-underline-offset:.16em;text-decoration-thickness:2px}:focus-visible{outline:3px solid var(--pen);outline-offset:3px}
+header{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,70px);padding:28px clamp(16px,3.4vw,54px) 28px 0;align-items:stretch}
+.l{display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+h1{font:900 clamp(66px,10.6vw,190px)/.8 var(--big);letter-spacing:-.018em;text-wrap:balance}
+.l p{max-width:40ch;color:var(--black);font-size:22px}
+.meta{display:flex;gap:28px;border-bottom:2px solid;padding-bottom:12px;font-weight:600;flex-wrap:wrap}
+.name{align-self:center;border:2px solid;padding:0 10px 10px;background:repeating-linear-gradient(90deg,var(--tint) 0 calc(100%/12),transparent calc(100%/12) calc(200%/12))}
+.name>p{margin:0 -10px;background:var(--omr);color:var(--paper);padding:5px 12px 4px;font-weight:600;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(12,clamp(24px,3.1vw,46px));justify-items:center;row-gap:0;margin-top:10px}
+.box{width:86%;aspect-ratio:1;border:2px solid;background:var(--paper);font:700 clamp(18px,2.1vw,31px)/1.25 var(--hand);color:var(--lead);text-align:center;margin-bottom:6px}
+.o{--z:min(2.62vh,21px);width:var(--z);height:var(--z);margin:calc(min(.19vh,1.6px)) 0;border:1.6px solid var(--omr);border-radius:50%;font:600 calc(var(--z)*.58)/calc(var(--z) - 3px) var(--read);text-align:center;background:var(--paper);position:relative}
+.fill:after{content:"";position:absolute;inset:-2.5px;border-radius:47% 53% 50% 50%/52% 48% 54% 46%;background:repeating-linear-gradient(118deg,#3a3843 0 1.5px,#4b4956 1.5px 2.6px);transform:rotate(var(--r,0deg));animation:fill .32s var(--out) var(--d,0s) backwards}
+@keyframes fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+main{padding-right:clamp(16px,3.4vw,54px)}
+.bar{background:var(--omr);color:var(--paper);font:700 30px/1 var(--big);padding:12px 16px 10px;display:flex;justify-content:space-between;gap:20px}
+fieldset{border:0;border-bottom:2px solid;padding:clamp(34px,5vw,72px) 0;display:grid;grid-template-columns:clamp(44px,8vw,130px) minmax(0,1.5fr) minmax(0,1fr);gap:0 24px;position:relative;min-width:0}
+fieldset>b{font:900 clamp(64px,8vw,130px)/.74 var(--big)}
+legend{float:left;width:100%;font:700 clamp(36px,4.1vw,66px)/.94 var(--big);color:var(--black);letter-spacing:-.008em;text-wrap:balance;margin-bottom:26px;padding:0}
+.opts{clear:both;display:grid;gap:4px}
+label{display:flex;align-items:center;gap:16px;cursor:pointer;color:var(--black);padding:7px 0;font-size:22px;line-height:1.2;width:fit-content}
+label input{position:absolute;opacity:0}
+label i{font-style:normal;--z:32px;flex:none;color:var(--omr)}
+label:hover i{background:var(--tint)}input:focus-visible+i{outline:3px solid var(--pen);outline-offset:3px}input:disabled~*{cursor:default}
+.note{font:400 clamp(22px,1.9vw,29px)/1.28 var(--hand);color:var(--red);align-self:center;transform:rotate(-2.5deg);opacity:0;transition:opacity .3s .35s}
+.done .note{opacity:1}.note a{font-weight:700}
+.mark{position:absolute;left:4px;top:clamp(110px,15vw,210px);width:clamp(38px,6.4vw,100px);overflow:visible;fill:none;stroke:var(--red);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.mark path{stroke-dasharray:1;stroke-dashoffset:1}.done .mark path{stroke-dashoffset:0;transition:stroke-dashoffset .34s var(--out)}.done .mark path+path{transition-delay:.2s}
+.right{outline:2.5px solid var(--red);outline-offset:3px;border-radius:30px;padding-right:16px}
+.long{margin-top:clamp(70px,9vw,130px)}
+.ans{display:grid;grid-template-columns:clamp(44px,8vw,130px) minmax(0,1fr);gap:0 24px;padding:50px 0 20px}
+.ans>b{font:900 clamp(64px,8vw,130px)/.74 var(--big)}
+.ans h2{font:700 clamp(36px,4.1vw,66px)/.94 var(--big);color:var(--black);margin-bottom:12px;text-wrap:balance}
+.ink{font:400 clamp(21px,1.9vw,27px)/42px var(--hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 40px,#f3a9c3 40px 42px);padding:0 10px;max-width:60ch;padding-bottom:42px}
+.ink s{text-decoration-thickness:2px;opacity:.65}
+footer{margin:90px clamp(16px,3.4vw,54px) 50px 0;border:2px solid;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+footer>div{padding:clamp(24px,3.4vw,50px)}footer>div+div{border-left:2px solid;display:grid;place-items:center;text-align:center;position:relative}
+footer h2{font:900 clamp(56px,8vw,136px)/.8 var(--big);margin-bottom:28px;letter-spacing:-.015em}
+footer .mail{font:700 clamp(30px,4vw,62px)/1 var(--big);color:var(--black);word-break:break-word}
+.links{display:flex;gap:24px;margin-top:22px;font-weight:600;flex-wrap:wrap}
+#score{font:700 clamp(44px,4.6vw,72px)/1.1 var(--hand);color:var(--red)}#rem{font:400 25px/1.25 var(--hand);color:var(--red);max-width:18ch}
+.ring{position:absolute;inset:auto;width:86%;max-width:350px;overflow:visible;fill:none;stroke:var(--red);stroke-width:4;top:50%;left:50%;transform:translate(-50%,-50%)}
+@media(max-width:860px){header{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:repeat(12,minmax(0,1fr))}.o{--z:min(6vw,21px)}fieldset{grid-template-columns:50px minmax(0,1fr)}.note{grid-column:2;margin-top:20px}footer{grid-template-columns:minmax(0,1fr)}footer>div+div{border-left:0;border-top:2px solid;min-height:320px}.meta span:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<header>
+  <div class="l"><div class="meta"><span>Subject: backend engineering</span><span>Time: two minutes</span><span>Marks: 10</span></div>
+  <h1>It's my portfolio. You're sitting the exam.</h1>
+  <p>Five questions, all from things I've really had to build at IIT Kanpur, Playpower Labs and home. Press a circle to answer. Copying is allowed.</p></div>
+  <div class="name" id="name" role="img" aria-label="Candidate's name: Pratham Modi, filled in on a bubble grid"><p>Candidate's name</p><div class="cols" id="cols"></div></div>
+</header>
+<main>
+  <div class="bar"><span>Section A</span><span>Darken one circle only</span></div><div id="qs"></div>
+  <section class="long"><div class="bar"><span>Section B</span><span>Answer in your own hand</span></div>
+  <div class="ans"><b>6</b><div><h2>What have you been doing at C3iHub, IIT Kanpur since July 2025?</h2><p class="ink">Keeping a national learning platform standing up. 2M+ people use it and 10,000+ can be on at once. It's been up 99.9% of the time. I put tracing through 15+ services, so <s>we guess what broke</s> we know what broke. That cut the time to fix things by 85%. It also sends 500K+ notifications a day.</p></div></div>
+  <div class="ans"><b>7</b><div><h2>And at Playpower Labs before that?</h2><p class="ink">November 2024 to June 2025. Live tutoring with 500+ sessions at a time, each under 50 ms. Search that reads 100K+ documents. Took pages from 3.2 seconds to 1.9. Releases got 65% quicker.</p></div></div>
+  <div class="ans"><b>8</b><div><h2>Any actual exams?</h2><p class="ink">B.Tech in computer science, PDEU Gandhinagar. 9.20 out of 10. One IEEE paper, on encryption. Won the Decentralized AI Buildathon 2024, and reached the final of Smart India Hackathon 2023.</p></div></div></section>
+</main>
+<footer><div><h2>Hand this in to:</h2><a class="mail" href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a><div class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></div>
+<div><svg class="ring" viewBox="0 0 200 150" aria-hidden="true"><path d="M150 18C70 -10 8 30 12 82C16 140 110 158 162 122C206 90 190 26 118 12"/></svg><div aria-live="polite"><div id="score">0 of 10</div><p id="rem">Nothing attempted yet. Scroll up, I'm not strict.</p></div></div></footer>
+<script>
+const Q=[
+["Two copies of the same invoice arrive in the same millisecond. How many get paid?",["Both. Lucky supplier","One","None, it's still being discussed","Ask accounts on Monday"],1,"Apex checks what's inside the bill, not just its name. Three inboxes, one payment.","https://github.com/PrathamModi001/apex"],
+["You have a new version and a nervous team. Who gets it first?",["10% of the traffic","Everyone, at 6 pm on Friday","The intern","My laptop, where it works"],0,"Then 50, then 100. If errors climb, DeployMind undoes it by itself.","https://github.com/PrathamModi001/DeployMind"],
+["Two AI assistants are editing the same function. What keeps them from breaking it?",["Hope","A comment in capitals","Finding out on merge day","A live view of each other's code"],3,"That's ContextBridge. They look before they type.","https://github.com/PrathamModi001/ContextBridge"],
+["Ransomware is in the servers. Who can delete the backups?",["The attacker","The administrator","Nobody at all","Pratham, if you ask nicely"],2,"Not even me. They're locked for good, and storage costs fell 60% too."],
+["A database query takes 450 ms. Pratham spends a while with it. Now it takes:",["449 ms","135 ms","A sick day","The same, but with a dashboard"],1,"Indexes, a cleaner schema, sharding and a cache. In that order."]];
+const nm="PRATHAM MODI",cols=document.getElementById('cols');let h='';
+for(const c of nm)h+=`<div class="box">${c===' '?'':c}</div>`;
+for(let r=0;r<26;r++){const L=String.fromCharCode(65+r);[...nm].forEach((c,i)=>h+=`<div class="o${c===L?' fill':''}" style="--d:${.35+i*.11}s;--r:${(i*47)%40-20}deg">${L}</div>`)}
+cols.innerHTML=h;
+const qs=document.getElementById('qs');
+qs.innerHTML=Q.map(([q,o,a,n,u],i)=>`<fieldset data-a="${a}"><b aria-hidden="true">${i+1}</b><div><legend>${q}</legend><div class="opts">${o.map((t,j)=>`<label><input type="radio" name="q${i}" value="${j}"><i class="o">${'ABCD'[j]}</i><span>${t}</span></label>`).join('')}</div></div><p class="note" aria-live="polite"></p><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"></svg></fieldset>`).join('');
+let score=0,done=0;
+qs.addEventListener('change',e=>{const f=e.target.closest('fieldset'),i=[...qs.children].indexOf(f),ok=e.target.value===f.dataset.a,[,,,n,u]=Q[i];
+ e.target.nextElementSibling.classList.add('fill');f.querySelectorAll('input').forEach(x=>x.disabled=true);if(!ok)f.querySelectorAll('label')[+f.dataset.a].classList.add('right');
+ f.querySelector('.mark').innerHTML=ok?'<path pathLength="1" d="M8 56L36 86L96 8"/>':'<path pathLength="1" d="M14 12L82 88"/><path pathLength="1" d="M84 10L12 86"/>';
+ f.querySelector('.note').innerHTML=(ok?'':'Hmm, no. ')+n+(u?` <a href="${u}">See working</a>`:'');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.add('done')));
+ done++;if(ok)score+=2;document.getElementById('score').textContent=score+' of 10';
+ document.getElementById('rem').textContent=done<5?`${5-done} still blank.`:score===10?'Full marks. We should work together.':score>=6?'Good. You\'d be fun on call.':'See me after class. By email.'});
+</script></body></html>

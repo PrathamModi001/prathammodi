@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, in 1s and 0s</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#e9e4e6;--ink:#3a0716;--face:"Geologica",sans-serif}body{background:var(--bg);color:var(--ink);font:400 19px/1.42 var(--face)}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;touch-action:pan-y}
+main{position:relative;pointer-events:none}section{height:170vh}section:last-child{height:100vh;height:100dvh}a{pointer-events:auto}
+.in{position:sticky;top:0;height:100vh;height:100dvh;display:flex;align-items:flex-end}
+.in div{background:var(--bg);width:100%;min-height:118px;padding:20px clamp(18px,2.6vw,40px) 24px}.in p{max-width:60ch;font-size:clamp(18px,1.5vw,23px)}.in .links{margin-top:8px}
+#snd{position:fixed;z-index:3;right:clamp(18px,2.6vw,40px);bottom:24px;background:none;border:0;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:700px){.in div{min-height:190px;padding-bottom:58px}}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><h1 class="vh">Pratham Modi</h1>
+<main>
+<section><div class="in"><div><p>Pratham Modi, backend engineer at IIT Kanpur. Everything I make is ones and zeros underneath. Run a finger over them.</p></div></div></section>
+<section><div class="in"><div><p>Two million people on a national learning platform at C3iHub. Up 99.9% of the time, and 10,000+ on at once.</p></div></div></section>
+<section><div class="in"><div><p>DeployMind turns over 10%, then half, then everyone. If something's wrong, it turns them all back. <a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></div></section>
+<section><div class="in"><div><p>Apex. Three copies of a bill come in, one goes through. Hackathon winner, 2024. <a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></div></section>
+<section><div class="in"><div><p>ContextBridge. Draw on either half and the other already knows. Two AI assistants get the same deal. <a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></div></section>
+<section><div class="in"><div><p>The time in Kanpur. I've been here since July 2025, after Playpower Labs and a B.Tech at PDEU.</p></div></div></section>
+<section><div class="in"><div><p><a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a></p><p class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></p></div></div></section>
+</main><button id="snd" >Turn sound on</button>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2',{antialias:false}),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,secs=[...document.querySelectorAll('section')];
+const VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0,1);}`,FS=`#version 300 es
+precision highp float;uniform sampler2D A;uniform vec2 res,off;uniform float cell;out vec4 o;
+void main(){vec2 q=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)-off;vec2 id=floor(q/cell);vec2 f=(q/cell-id-.5)*2.;vec3 bg=vec3(.914,.894,.902);ivec2 sz=textureSize(A,0);
+ if(id.x<0.||id.y<0.||id.x>=float(sz.x)||id.y>=float(sz.y)){o=vec4(bg,1);return;}
+ float a=texelFetch(A,ivec2(id),0).r*3.14159265;float s=.70710678;vec2 r=vec2(f.x*s+f.y*s,-f.x*s+f.y*s);/* disc turns on its diagonal */
+ float ca=cos(a),sa=sin(a);float k=max(abs(ca),.05);float aa=2.6/cell;
+ float well=smoothstep(.93+aa,.93-aa,length(f));vec3 c=mix(bg,bg*.86,well*(.35+.65*sa));
+ vec2 sh=f-vec2(.10,.16)-vec2(.12)*sa;vec2 rs=vec2(sh.x*s+sh.y*s,-sh.x*s+sh.y*s);c*=1.-.24*smoothstep(.95,.62,length(vec2(rs.x,rs.y/k)));
+ float d=length(vec2(r.x,r.y/k));float m=smoothstep(.84+aa/k,.84-aa/k,d);
+ vec3 w=vec3(.985,.975,.975),h=vec3(.93,.10,.16);vec3 face=ca>0.?w:h;float t=r.y/k;face*=1.-.38*sa*(.5-.5*sign(ca)*t);face+=.25*smoothstep(.75,1.,sa)*(1.-abs(t));face*=1.-.05*smoothstep(.55,.84,d);
+ o=vec4(mix(c,face,m),1);}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.vertexAttribPointer(gl.getAttribLocation(pr,'p'),2,gl.FLOAT,false,0,0);
+const u=n=>gl.getUniformLocation(pr,n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));
+let C,Ro,cell,ox,oy,n,A,G,D,rk,rows;const tc=document.createElement('canvas'),tg=tc.getContext('2d',{willReadFrequently:true});
+function size(){const dp=Math.min(2,devicePixelRatio),W=innerWidth,H=innerHeight,foot=document.querySelector('.in div').offsetHeight;cv.width=W*dp;cv.height=H*dp;C=W<700?46:112;cell=W/(C+1);Ro=Math.floor((H-foot-cell*.5)/cell);ox=cell/2;oy=(H-foot-Ro*cell)/2+cell*.1;n=C*Ro;const o=A;A=new Float32Array(n);G=new Uint8Array(n);D=new Float32Array(n);rk=Float32Array.from({length:n},Math.random);gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u('res'),cv.width,cv.height);gl.uniform2f(u('off'),ox*dp,oy*dp);gl.uniform1f(u('cell'),cell*dp);show(cur,true)}
+// draw words small, keep the pixels
+function word(lines,o={}){tc.width=C;tc.height=Ro;tg.clearRect(0,0,C,Ro);tg.textAlign='center';tg.textBaseline='alphabetic';let fs=100;const F=s=>`900 ${s}px Geologica`;tg.font=F(100);const w=Math.max(...lines.map(l=>tg.measureText(l).width));fs=Math.min(100*(C-4)/w,(Ro-3)/lines.length/.84);tg.font=F(fs);const lh=fs*.84,y0=(Ro-lh*lines.length)/2+fs*.78;lines.forEach((l,i)=>tg.fillText(l,C/2,y0+i*lh));const d=tg.getImageData(0,0,C,Ro).data,r=new Uint8Array(n);for(let i=0;i<n;i++)r[i]=d[i*4+3]>120;return r}
+function put(f,del=(x,y,i)=>x*.007+rk[i]*.16){for(let i=0;i<n;i++)if(G[i]!==f[i]){G[i]=f[i];D[i]=calm?0:del(i%C,i/C|0,i)}}
+let cur=0,t0=0,phase=-1;const wide=()=>C>60,blank=()=>new Uint8Array(n);
+function show(k,force){if(k===cur&&!force)return;cur=k;t0=performance.now();phase=-1;
+ if(k===0)put(word(wide()?['PRATHAM','MODI']:['PRA','THAM','MODI']));if(k===1)put(word(['2M+']));if(k===6)put(word(wide()?['HELLO']:['HEL','LO']));if(k===2||k===3||k===5)put(blank());if(k===4){const f=blank();const m=C>>1;for(let y=0;y<Ro;y++)f[y*C+m]=C%2?1:0,C%2||(f[y*C+m-1]=f[y*C+m]=y%2);put(f)}}
+function play(t){if(cur===2){const p=Math.floor(t/1700)%5;if(p!==phase){phase=p;const q=[0,.1,.5,1,0][p],f=blank();for(let i=0;i<n;i++)f[i]=rk[i]<q?1:0;if(p===4)put(f,x=>(C-x)*.006);else put(f,(x,y,i)=>rk[i]*.7)}}
+ if(cur===3){const p=Math.floor(t/90);if(p!==phase){phase=p;const f=blank(),bw=wide()?13:8,bh=wide()?17:11,T=(p%70),box=(x,y)=>{for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=C||Y>=Ro)continue;const line=(j>2&&j<bh-2&&j%3===0&&i>1&&i<bw-2);f[Y*C+X]=line?0:1}},cx=(C-bw)>>1,gap=wide()?30:15,k=Math.min(1,T/26),e=k*k*(3-2*k),top=Math.round(-bh+(Ro/2-bh/2+bh)*Math.min(1,T/16));
+  const out=Math.max(0,T-38)*(C/26)|0;if(k<1){box(cx-Math.round(gap*(1-e)),top);box(cx+Math.round(gap*(1-e)),top)}box(cx+out,top);put(f,()=>0)}}
+ if(cur===5){const s=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata'});if(s!==phase){phase=s;put(word(wide()?[s]:s.split(':')),(x,y,i)=>rk[i]*.1)}}}
+// pointer flips discs; on ContextBridge both halves mirror
+const set=(x,y,v)=>{if(x<0||y<0||x>=C||y>=Ro)return;const i=y*C+x;if(G[i]!==v){G[i]=v;D[i]=0}};let px=null;
+addEventListener('pointermove',e=>{const x=(e.clientX-ox)/cell,y=(e.clientY-oy)/cell;if(px){const L=Math.ceil(Math.hypot(x-px[0],y-px[1])),rad=cur===4?1:1.7;for(let k=1;k<=L;k++){const cx=px[0]+(x-px[0])*k/L,cy=px[1]+(y-px[1])*k/L;for(let b=-2;b<=2;b++)for(let a=-2;a<=2;a++)if(a*a+b*b<=rad*rad){const X=Math.floor(cx)+a,Y=Math.floor(cy)+b;if(cur===4){set(X,Y,1);set(X<C/2?X+Math.ceil(C/2):X-Math.ceil(C/2),Y,1)}else if(X>=0&&X<C&&Y>=0&&Y<Ro){const i=Y*C+X;if(!held.has(i)){held.set(i,performance.now()+900+rk[i]*900);set(X,Y,1-G[i])}}}}}px=[x,y]});
+addEventListener('pointerout',()=>px=null);const held=new Map();
+let ac,on=false,nb;const sb=document.getElementById('snd');sb.onclick=async()=>{if(!ac){ac=new AudioContext();nb=ac.createBuffer(1,900,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<900;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/110)}await ac.resume();on=!on;sb.textContent=on?'Turn sound off':'Turn sound on'};
+const tick=c=>{if(!on||!c)return;for(let k=0;k<Math.min(5,c);k++){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=nb;s.playbackRate.value=.7+Math.random()*.9;v.gain.value=.05+.03*Math.random();s.connect(v).connect(ac.destination);s.start(ac.currentTime+Math.random()*.016)}};
+let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;let k=0;const m=scrollY+innerHeight*.5;secs.forEach((s,i)=>{if(m>=s.offsetTop)k=i});if(k!==cur)held.clear();show(k);play(t-t0);
+ for(const[i,e]of held)if(t>e){held.delete(i);G[i]=1-G[i];D[i]=0}let c=0;for(let i=0;i<n;i++){if(D[i]>0){D[i]-=dt;if(D[i]<=0)c++;continue}const g=G[i];if(A[i]!==g){const s=dt*6.5;A[i]=g>A[i]?Math.min(g,A[i]+s):Math.max(g,A[i]-s)}}tick(c);
+ gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,C,Ro,0,gl.RED,gl.FLOAT,A);gl.drawArrays(gl.TRIANGLES,0,3);requestAnimationFrame(frame)}
+document.fonts.load('900 50px Geologica').finally(()=>{size();addEventListener('resize',size);requestAnimationFrame(frame)});
+</script><script src="base.js"></script></body></html>

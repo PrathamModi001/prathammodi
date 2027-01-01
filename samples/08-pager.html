@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, on call</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;600;800&family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ff5b1f;--ink:#2b0a06;--pale:#fff0e2;--lcd:#b9d36c;--face:"Host Grotesk",sans-serif;--px:"Jersey 10",monospace}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 19px/1.48 var(--face)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px;pointer-events:auto}:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:4px}
+.hero{height:100vh;height:100dvh;min-height:600px;position:relative;padding:22px clamp(18px,3vw,44px)}
+.top a{white-space:nowrap}.top{display:flex;justify-content:space-between;font-weight:600;position:relative;z-index:2}
+h1{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:9vh 2vw 7vh;font-weight:800;font-size:min(17.4vw,38vh);line-height:.8;letter-spacing:-.06em;z-index:0;white-space:nowrap}
+h1 span:last-child{align-self:flex-end}
+.hint{position:absolute;right:clamp(18px,3vw,44px);top:45vh;max-width:17ch;font-weight:600;font-size:21px;line-height:1.25;z-index:2}
+.s{min-height:120vh;display:flex;align-items:center;padding:60px clamp(18px,6vw,100px);position:relative;z-index:2;pointer-events:none}
+.s>div{max-width:min(500px,40vw)}.s.r{justify-content:flex-end}
+h2{font-weight:800;font-size:clamp(50px,6.3vw,108px);line-height:.88;letter-spacing:-.05em;margin-bottom:24px;text-wrap:balance}
+.s p{font-size:21px;max-width:38ch}.s p+p{margin-top:12px}
+.end{min-height:100vh;align-items:flex-end;padding-bottom:50px}.end>div{max-width:none}
+.end .m{font-weight:800;font-size:clamp(28px,6vw,104px);letter-spacing:-.05em;line-height:1;word-break:break-word}
+.links{display:flex;gap:26px;margin-top:26px;font-weight:600}
+@media(max-width:800px){.s{align-items:flex-end;min-height:110vh}.s>div{max-width:none;background:var(--bg);padding-top:20px}.hint{top:auto;bottom:25vh;right:18px}h1{font-size:23vw}}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<header class="hero"><div class="top"><span>Pratham Modi, backend engineer</span><a href="mailto:prathammodi001@gmail.com">Page me</a></div><h1><span>It's not</span><span>ringing.</span></h1><p class="hint">That's the whole portfolio, really. Press the yellow button if you don't believe me.</p></header>
+<main>
+<section class="s"><div><h2>Two million people. One quiet pocket.</h2><p>I keep the national learning platform running at C3iHub, IIT Kanpur. It's up 99.9% of the time. I joined the watch in July 2025.</p><p>Tracing runs through 15+ services, so when something does go wrong we fix it 85% faster than we used to.</p></div></section>
+<section class="s r"><div><h2>DeployMind</h2><p>Most pages come right after a deploy. So mine go to 10% of people, then half, then everyone, and they take themselves back if the errors climb.</p><p>EC2 and Kubernetes, 200+ tests. <a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></section>
+<section class="s"><div><h2>Apex</h2><p>Nobody should be woken up because a supplier got paid twice. Apex reads bills from Gmail, WhatsApp and Drive and recognises the same one in all three.</p><p>Hackathon winner, 2024. <a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></section>
+<section class="s r"><div><h2>Context Bridge</h2><p>Two AI assistants, one codebase, no idea the other exists. ContextBridge tells each what the other is changing, as it changes.</p><p><a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></section>
+<section class="s"><div><h2>Earlier shifts</h2><p>Playpower Labs, November 2024 to June 2025. 500+ live tutoring sessions at once, each under 50 ms, and pages that went from 3.2 seconds to 1.9.</p><p>Before that, a B.Tech at PDEU Gandhinagar: 9.20 out of 10, and an IEEE paper on encryption.</p></div></section>
+<section class="s end"><div><h2>Go on, make it ring.</h2><a class="m" href="mailto:prathammodi001@gmail.com">prathammodi001<wbr>@gmail.com</a><div class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></div></section>
+</main>
+<script type="module">
+import * as T from 'three';
+import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+await document.fonts.load('90px "Jersey 10"').catch(()=>{});
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=T.ACESFilmicToneMapping;
+const S=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,100);cam.position.z=15;
+S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.03).texture;
+const key=new T.DirectionalLight('#fff4e6',2.2);key.position.set(-4,6,7);S.add(key);
+const P=new T.Group();S.add(P);
+const mat=(c,r=.38,x={})=>new T.MeshPhysicalMaterial({color:c,roughness:r,clearcoat:.6,clearcoatRoughness:.25,...x});
+const add=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);P.add(o);return o};
+const shell=mat('#23242b',.42),black=mat('#08080a',.12,{clearcoat:1});
+add(new RB(5.2,3.3,.62,8,.3),shell,0,0,-.24);add(new RB(5.08,3.18,.62,8,.3),mat('#2d2e37',.5),0,0,.2);
+add(new RB(4.5,1.72,.12,6,.055),black,0,.48,.5);
+// LCD: drawn on a small canvas, so the letters stay chunky
+const lc=document.createElement('canvas');lc.width=840;lc.height=270;const g=lc.getContext('2d'),lt=new T.CanvasTexture(lc);lt.colorSpace=T.SRGBColorSpace;lt.anisotropy=8;
+add(new T.PlaneGeometry(4.04,1.3),new T.MeshBasicMaterial({map:lt,toneMapped:false}),0,.48,.566);
+const glass=add(new T.PlaneGeometry(4.3,1.54),new T.MeshPhysicalMaterial({transparent:true,opacity:.1,roughness:.02,color:'#ffffff'}),0,.48,.575);
+// controls
+const yel=mat('#ffc400',.3);const go=add(new T.CylinderGeometry(.42,.45,.3,48).rotateX(Math.PI/2),yel,1.72,-.98,.5);
+const mk=(x,d)=>{const sh=new T.Shape();sh.moveTo(.2*d,0);sh.lineTo(-.14*d,.2);sh.lineTo(-.14*d,-.2);const b=add(new RB(.86,.52,.24,5,.11),mat('#494b57',.45),x,-.98,.49);const a=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshBasicMaterial({color:'#fff0e2',side:T.DoubleSide}));a.position.z=.125;b.add(a);return b};
+const up=mk(-.35,-1),dn=mk(.68,1);
+const hole=new T.CylinderGeometry(.045,.045,.05,12).rotateX(Math.PI/2),hm=new T.MeshBasicMaterial({color:'#08080a'});for(let i=0;i<5;i++)for(let j=0;j<4;j++)add(hole,hm,-2.05+i*.19,-1.26+j*.19,.5);
+// belt clip, lamp and a stamped name plate on the back
+add(new RB(1.3,2.5,.16,5,.07),shell,0,0,-.95);add(new RB(1.3,.5,.5,5,.07),shell,0,1,-.7);
+const lamp=add(new T.SphereGeometry(.09,20,20),new T.MeshStandardMaterial({color:'#5a0e08',emissive:'#ff2a10',emissiveIntensity:0}),2.12,1.42,.52);
+const M=[['PRATHAM MODI','0 NEW ALERTS'],['2M+ PEOPLE','ALL FINE'],['CANARY 10% OK','50% OK  100% OK'],['3 BILLS IN','1 PAID'],['2 EDITING','0 CLASHES'],['500+ LIVE','UNDER 50 MS'],['YOUR MESSAGE','GOES HERE']];
+let cur=-1,buzz=0,own=0;
+function lcd(a,b){g.fillStyle='#b9d36c';g.fillRect(0,0,840,270);g.fillStyle='rgba(40,60,10,.07)';for(let x=0;x<840;x+=6)g.fillRect(x,0,1.5,270);for(let y=0;y<270;y+=6)g.fillRect(0,y,840,1.5);
+ g.textBaseline='middle';g.font='122px "Jersey 10"';const fit=(s,y)=>{const w=g.measureText(s).width,k=Math.min(1,780/w);g.save();g.translate(30,y);g.scale(k,1);g.fillStyle='rgba(30,46,10,.16)';g.fillText(s,5,6);g.fillStyle='#1c2a0c';g.fillText(s,0,0);g.restore()};fit(a,78);fit(b,190);lt.needsUpdate=true}
+let ac;function beep(){try{ac??=new AudioContext();const t=ac.currentTime;[0,.14,.28,.56,.7,.84].forEach(d=>{const o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=2050;v.gain.setValueAtTime(.045,t+d);v.gain.setValueAtTime(0,t+d+.085);o.connect(v).connect(ac.destination);o.start(t+d);o.stop(t+d+.1)})}catch{}}
+// pose per section: x, y, scale, rx, ry, rz
+const A=[[0,-.05,1,-.12,-.42,.1],[2.35,0,.86,.05,-.5,-.07],[-2.35,0,.86,-.1,.52,.08],[2.35,.1,.86,.28,-.35,.1],[-2.35,0,.86,.1,.55,-.12],[2.35,0,.86,-.15,-3.75,.06],[1.9,1.35,.72,.3,-6.6,.06]];
+let W=1;const size=()=>{W=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight,false);cam.aspect=W;cam.position.z=W<1?22:15;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+const secs=[document.querySelector('.hero'),...document.querySelectorAll('.s')],ray=new T.Raycaster(),pt=new T.Vector2(),sm={x:0,y:0};let hov=null;
+const at=()=>{const m=scrollY+innerHeight/2;let i=0;while(i<secs.length-1&&m>secs[i].offsetTop+secs[i].offsetHeight/2)i++;if(i===0)return 0;const a=secs[i-1].offsetTop+secs[i-1].offsetHeight/2,b=secs[i].offsetTop+secs[i].offsetHeight/2;return Math.min(i,i-1+(m-a)/(b-a))};
+const pick=e=>{pt.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(pt,cam);return ray.intersectObjects([go,up,dn,...up.children,...dn.children])[0]?.object};
+addEventListener('pointermove',e=>{const o=pick(e);hov=o?(o.parent===P?o:o.parent):null;document.body.style.cursor=hov?'pointer':''});
+const jump=d=>{const i=Math.max(0,Math.min(secs.length-1,Math.round(at())+d)),s=secs[i];scrollTo({top:s.offsetTop+s.offsetHeight/2-innerHeight/2,behavior:calm?'auto':'smooth'})};
+addEventListener('click',e=>{if(e.target.closest('a'))return;let o=pick(e);if(!o)return;if(o.parent!==P)o=o.parent;o.userData.p=1;if(o===go){buzz=1.1;own=2.6;beep();lcd('OK THAT WAS YOU','NOT THE SERVER')}else jump(o===up?-1:1)});
+const ck=new T.Clock(),pose=[...A[0]];pose[1]=-7;const E=x=>x*x*(3-2*x);let t=0;
+R.setAnimationLoop(()=>{const dt=Math.min(.05,ck.getDelta());t+=dt;const q=at(),i=Math.min(A.length-2,Math.floor(q)),f=E(Math.min(1,Math.max(0,q-i))),n=Math.round(q);
+ if(own>0){own-=dt;if(own<=0)cur=-1}else if(n!==cur){cur=n;lcd(...M[n])}
+ const nar=W<1,k=1-Math.exp(-dt*6);A[i].forEach((v,j)=>{let w=v+(A[i+1][j]-v)*f;if(nar){if(j===0)w=0;if(j===1)w=q<.5?.5:3.1;if(j===2)w=q<.5?.85:.66}pose[j]+=(w-pose[j])*k});
+ sm.x+=(pt.x-sm.x)*k*.6;sm.y+=(pt.y-sm.y)*k*.6;buzz=Math.max(0,buzz-dt);const z=buzz>0&&!calm&&(buzz>.62||buzz<.5)?1:0;
+ P.position.set(pose[0]*Math.min(1,W/1.6)+z*Math.sin(t*190)*.05,pose[1]+(calm?0:Math.sin(t*1.1)*.07)+z*Math.cos(t*170)*.04,0);P.scale.setScalar(pose[2]*1.12);P.rotation.set(pose[3]-sm.y*.18,pose[4]+sm.x*.22,pose[5]+z*Math.sin(t*150)*.02);
+ lamp.material.emissiveIntensity=buzz>0?(Math.sin(t*40)>0?5:0):0;
+ [go,up,dn].forEach(b=>{b.userData.z??=b.position.z;b.userData.p=Math.max(0,(b.userData.p||0)-dt*4);b.position.z=b.userData.z-b.userData.p*.1+(hov===b?.03:0)});R.render(S,cam)});
+</script></body></html>

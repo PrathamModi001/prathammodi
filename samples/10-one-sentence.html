@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, in a sentence</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#cfe2ff;--fg:#6a0d22;--hi:#ffb9a3;--face:"Hedvig Letters Serif",serif;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}
+html{height:100%;background:var(--bg);transition:background-color .5s}body{min-height:100%;min-height:100dvh;display:flex;flex-direction:column;color:var(--fg);font-family:var(--face);transition:color .5s;padding:clamp(18px,2.6vw,40px);gap:20px;overflow-x:clip}
+main{flex:1;position:relative;min-height:0}
+h1{font:400 1em/1 var(--face);font-size:60px;line-height:1.1;letter-spacing:-.025em;transform-origin:0 0;text-wrap:pretty}
+h1 [role=button]{cursor:pointer;text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.13em;transition:background-color .18s}
+h1 [role=button]:hover{background:var(--hi)}h1 [role=button]:focus-visible,a:focus-visible,.bar button:focus-visible{outline:3px solid;outline-offset:3px}
+h1 a{color:inherit;background:var(--hi);text-decoration:none;padding:0 .14em}h1 a:hover{text-decoration:underline}
+.new{animation:n 1.5s var(--out)}@keyframes n{0%{background:var(--hi)}45%{background:var(--hi)}100%{background:transparent}}
+.bar{display:flex;justify-content:space-between;gap:20px;align-items:baseline;font-size:clamp(17px,1.4vw,21px);flex-wrap:wrap}
+.bar button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main id="m"><h1 id="t"></h1></main>
+<div class="bar"><span id="c" aria-live="polite"></span><span><button id="all">Tell me everything</button></span></div>
+<script>
+const g='https://github.com/PrathamModi001';
+// [label|what it unfolds into], nested as deep as you like
+const SRC=`I'm Pratham Modi, and I build [the parts you never see|software that [two million people|more than two million people, up to 10,000 of them in the same moment,] use without [thinking about it|thinking about it, because it's up [99.9% of the time|99.9% of the time, and when it isn't, I've wired 15+ services to say why, which got us to the answer 85% faster]]]. I do it [in Kanpur|at [IIT Kanpur's C3iHub|IIT Kanpur's C3iHub, where since July 2025 I've taken queries from 450 ms to 135, sent 500K+ notifications a day, and made backups nobody can delete, including me]], [after some practice|after [Playpower Labs|eight months at Playpower Labs, where 500+ tutoring sessions ran side by side in under 50 ms each,] and [a degree|a B.Tech from PDEU in Gandhinagar, where I got 9.20 out of 10 and an IEEE paper about encryption]]. For fun I make [things that worry for me|[DeployMind|<a href="${g}/DeployMind">DeployMind</a>, which shows new code to 10% of people before it trusts everyone with it], [Apex|<a href="${g}/apex">Apex</a>, which won a hackathon by never paying the same bill twice], and [ContextBridge|<a href="${g}/ContextBridge">ContextBridge</a>, which stops two AI assistants from finishing each other's sentences badly]]. You could [say hello|say hello at <a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a>, or find me on <a href="${g}">GitHub</a>, <a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a> and <a href="https://x.com/PrathamModii">X</a>].`;
+// parse into [string | {l,k:[...]}]
+let p=0;const parse=(end)=>{const o=[];let s='';while(p<SRC.length){const c=SRC[p++];if(c==='['){if(s)o.push(s);s='';const l=parse('|').join(''),k=parse(']');o.push({l,k})}else if(c===end)break;else s+=c}if(s)o.push(s);return o};
+const tree=parse();console.assert(p===SRC.length,'unbalanced brackets in SRC');
+const t=document.getElementById('t'),m=document.getElementById('m'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=[['#cfe2ff','#6a0d22','#ffb9a3'],['#6a0d22','#ffd3c6','#a32440'],['#ffc4b3','#123f3a','#ff8f6e'],['#123f3a','#f6e27a','#25665d'],['#f5dc63','#3a1266','#ff9ec9'],['#3a1266','#bfe8ff','#6a35a8'],['#ffb0d3','#0e2f7a','#ff6f9f'],['#0e2f7a','#ffe0b8','#2f5cc4']];let ci=0;
+const paint=i=>{const[a,b,c]=C[i%C.length],s=document.documentElement.style;s.setProperty('--bg',a);s.setProperty('--fg',b);s.setProperty('--hi',c)};
+const build=(ns,to)=>{for(const n of ns){if(typeof n==='string'){const s=document.createElement('span');s.innerHTML=n;to.append(s)}else{const b=document.createElement('span');b.setAttribute('role','button');b.tabIndex=0;b.textContent=n.l;b.setAttribute('aria-expanded','false');b._n=n;to.append(b)}}};
+const open=b=>{const s=document.createElement('span');s.className='new';s.tabIndex=-1;s.style.outline='none';build(b._n.k,s);b.replaceWith(s);return s};
+// the sentence always fills the screen: biggest size that still fits
+function fit(anim){const old=parseFloat(getComputedStyle(t).fontSize),h=innerHeight-m.getBoundingClientRect().top-scrollY-document.querySelector('.bar').offsetHeight-parseFloat(getComputedStyle(document.body).paddingBottom)-24,w=m.clientWidth;let lo=17,hi=Math.min(260,w*.2);
+ for(let i=0;i<14;i++){const q=(lo+hi)/2;t.style.fontSize=q+'px';t.scrollHeight<=h&&t.scrollWidth<=w?lo=q:hi=q}t.style.fontSize=lo+'px';
+ if(anim&&!calm)t.animate([{transform:`scale(${old/lo})`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.23,1,.32,1)'});
+ const n=t.textContent.trim().split(/\s+/).length,left=t.querySelectorAll('[role=button]').length;document.getElementById('c').textContent=left?`${n} words so far. Press anything underlined.`:`${n} words. That's all of it.`;document.getElementById('all').textContent=left?'Tell me everything':'Shorter, please'}
+const reset=()=>{t.innerHTML='';build(tree,t);ci=0;paint(0)};
+t.addEventListener('click',e=>{const b=e.target.closest('[role=button]');if(!b)return;const s=open(b);paint(++ci);fit(true);s.focus({preventScroll:true})});
+t.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role=button]')){e.preventDefault();e.target.click()}});
+document.getElementById('all').onclick=()=>{let b=t.querySelector('[role=button]');if(!b)reset();else{while(b){open(b);b=t.querySelector('[role=button]')}paint(++ci)}fit(true)};
+reset();fit();document.fonts.ready.then(()=>fit());addEventListener('resize',()=>fit());
+</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, marbled</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Mulish:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--ink:#1a1c3a;--paper:#fff;--show:"Gloock",serif;--face:"Mulish",sans-serif}body{background:#23305e;color:var(--ink);font:500 19px/1.5 var(--face)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+main{position:relative;pointer-events:none}section{min-height:135vh;display:flex;align-items:center;padding:0 clamp(18px,6vw,110px)}
+.p{background:var(--paper);padding:clamp(24px,3vw,46px);max-width:540px;pointer-events:auto}section:nth-child(even){justify-content:flex-end}
+.hero{min-height:100vh;min-height:100dvh;align-items:flex-end;padding:0}.hero .p{max-width:none;width:min(100%,900px);padding:clamp(20px,2.6vw,40px)}
+h1{font:400 clamp(60px,9.6vw,172px)/.84 var(--show);letter-spacing:-.03em;margin-bottom:18px}h2{font:400 clamp(44px,4.9vw,86px)/.92 var(--show);letter-spacing:-.02em;margin-bottom:16px}.p p+p{margin-top:12px}.hero p{max-width:52ch}
+.end{min-height:100vh}.end .p{max-width:760px}.end button{margin-top:20px;border:0;background:var(--ink);color:#fff;font-weight:700;padding:15px 22px;transition:transform .14s}.end button:active{transform:scale(.97)}.links{margin-top:14px;font-weight:700}
+.top{position:fixed;right:clamp(18px,2.6vw,40px);top:clamp(18px,2.6vw,40px);background:#fff;padding:8px 14px;z-index:2;font-weight:700}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><a class="top" href="mailto:prathammodi001@gmail.com">Email me</a>
+<main>
+<section class="hero"><div class="p"><h1>Pratham Modi</h1><p>Drop ink on water and it pushes every other colour aside, but never mixes. I build backends that behave like that. Drag through it.</p></div></section>
+<section><div class="p"><h2>Two million drops</h2><p>A national learning platform at C3iHub, IIT Kanpur. 10,000+ people on at the same moment, each in their own colour, 99.9% of the time.</p></div></section>
+<section><div class="p"><h2>DeployMind</h2><p>A new colour goes in as one small drop. If it behaves, half the tray. Then all of it. If it doesn't, it's lifted out.</p><p><a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></section>
+<section><div class="p"><h2>Apex</h2><p>Three drops of the same ink, from Gmail, WhatsApp and Drive. It sees they're one invoice. Hackathon winner, 2024.</p><p><a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></section>
+<section><div class="p"><h2>ContextBridge</h2><p>Two hands, one tray. Each AI assistant feels the ripple when the other one moves, so neither ruins the pattern.</p><p><a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></section>
+<section class="end"><div class="p"><h2>Nobody else has this one</h2><p>Your scroll and your hand made that pattern. Take it with you, or send it to me.</p><button id="save">Lift the print</button><div class="links"><a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></div></section>
+</main>
+<script>
+// Mathematical marbling: a drop of radius r at C moves every point P to C+(P-C)*sqrt(1+r²/|P-C|²), which keeps all areas
+const cv=document.getElementById('c'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,DP=Math.min(1.5,devicePixelRatio);let W,H;
+const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*DP;cv.height=H*DP;dirty=true};let dirty=true;addEventListener('resize',size);size();
+const PAL=['#f4ead2','#e2452f','#1f7f86','#f0a92b','#23305e','#f2a6b4','#0f4b4f'];let drops=[],jobs=[],sd=5;const rn=()=>(sd=sd*16807%2147483647)/2147483647;
+function grow(cx,cy,r2,skip){for(const d of drops){if(d===skip)continue;const p=d.p;for(let i=0;i<p.length;i+=2){const x=p[i]-cx,y=p[i+1]-cy,k=Math.sqrt(1+r2/(x*x+y*y+.01));p[i]=cx+x*k;p[i+1]=cy+y*k}}}
+const drop=(x,y,r,c,ms=520)=>jobs.push({x,y,r,c,ms,t:0,d:null});
+const wave=(f,ms)=>jobs.push({f,ms,t:0});
+const shift=f=>{for(const d of drops){const p=d.p;for(let i=0;i<p.length;i+=2)f(p,i)}};
+// a comb stroke: neighbours follow, distant ink stays put
+const comb=(vert,at,gap,dist,ms=900,alt=false)=>wave(k=>shift((p,i)=>{const a=p[vert?i:i+1]-at,n=Math.round(a/gap),u=Math.abs(a-n*gap),v=dist*k*Math.exp(-u/ (gap*.16))*(alt&&n&1?-1:1);p[vert?i+1:i]+=v}),ms);
+const refine=()=>{for(const d of drops){const p=d.p;if(p.length>5200)continue;let need=false;for(let i=0;i<p.length;i+=2){const j=(i+2)%p.length;if(Math.hypot(p[i]-p[j],p[i+1]-p[j+1])>11){need=true;break}}if(!need)continue;const q=[];for(let i=0;i<p.length;i+=2){const j=(i+2)%p.length;q.push(p[i],p[i+1]);if(Math.hypot(p[i]-p[j],p[i+1]-p[j+1])>9)q.push((p[i]+p[j])/2,(p[i+1]+p[j+1])/2)}d.p=q}};
+// opening: rings of ink, then two passes of the comb
+const M=Math.max(W,H*1.3);for(let k=0;k<6;k++)for(let i=0;i<7;i++){const a=i*2.4+k,b=(i+.5)/7;drop(W*(.08+.86*((i*.37+k*.21)%1)),H*(.1+.8*((i*.61+k*.33)%1)),M*(.085+.03*rn()),PAL[(k+(i%2)*3)%7],calm?1:300)}
+comb(true,W*.06,W*.125,H*.2,1100,true);comb(false,H*.04,H*.15,W*.07,1000,true);
+const act=[,()=>{for(let i=0;i<26;i++)drop(W*(.45+.52*rn()),H*(.06+.88*rn()),M*(.012+.018*rn()),PAL[i%7],150)},
+ ()=>{const x=W*.24,y=H*.5;drop(x,y,M*.03,'#fff6a8',500);drop(x,y,M*.085,'#fff6a8',800);drop(x,y,M*.15,'#fff6a8',1000)},
+ ()=>{const y=H*.28;for(const k of[0,1,2])drop(W*.72,y+k*H*.2,M*.055,'#e2452f',380);wave(k=>shift((p,i)=>{const dy=H*.48-p[i+1],u=Math.abs(p[i]-W*.72);p[i+1]+=dy*.9*k*Math.exp(-u*u/(W*W*.006))*Math.min(1,Math.abs(dy)/90)}),1100)},
+ ()=>{for(let i=0;i<9;i++){drop(W*.28,H*.3,M*.035,i%2?'#1f7f86':'#f4ead2',150);drop(W*.28,H*.72,M*.035,i%2?'#e2452f':'#f4ead2',150)}wave(k=>shift((p,i)=>{for(const[y,s]of[[H*.3,1],[H*.72,-1]]){const x=p[i]-W*.28,q=p[i+1]-y,r=Math.hypot(x,q)+1,a=s*2.6*k*Math.exp(-r/(M*.09)),c=Math.cos(a),z=Math.sin(a);p[i]=W*.28+x*c-q*z;p[i+1]=y+x*z+q*c}}),1500)},
+ ()=>{comb(true,W*.02,W*.07,H*.16,1000,true);comb(false,H*.05,H*.09,W*.035,900,true)}],seen=new Set([0]);
+const secs=[...document.querySelectorAll('section')];
+let px=null;addEventListener('pointermove',e=>{const x=e.clientX,y=e.clientY;if(px&&!e.target.closest('.p')){const mx=x-px[0],my=y-px[1],l=Math.hypot(mx,my);if(l>1&&l<260){const s=(e.buttons||e.pointerType==='touch'?1:.55),q=e.buttons?46:30,N=Math.ceil(l/22);for(let n=0;n<N;n++){const cx=px[0]+mx*n/N,cy=px[1]+my*n/N;shift((p,i)=>{const a=p[i]-cx,b=p[i+1]-cy,d=a*a+b*b;if(d<q*q*9){const v=s*Math.exp(-d/(q*q))/N;p[i]+=mx*v;p[i+1]+=my*v}})}dirty=true}}px=[x,y]});
+cv.addEventListener('click',e=>drop(e.clientX,e.clientY,M*.05,PAL[seen.add(Math.random()).size*3%7],420));
+let last=performance.now(),fr=0;function frame(t){const dt=Math.min(40,t-last);last=t;
+ secs.forEach((s,i)=>{if(!seen.has(i)&&s.getBoundingClientRect().top<H*.55){seen.add(i);act[i]()}});
+ let run=0;const lim=drops.length<40&&jobs.length>6?5:3;for(const j of jobs){if(j.f&&run)break;if(run++>=lim)break;const a=j.t;j.t=Math.min(1,j.t+dt/j.ms);const e=x=>1-(1-x)*(1-x);if(j.f)j.f(e(j.t)-e(a));else{if(!j.d){const q=[];for(let i=0;i<150;i++)q.push(j.x+2*Math.cos(i/150*6.2832),j.y+2*Math.sin(i/150*6.2832));j.d={c:j.c,p:q};grow(j.x,j.y,4,null);drops.push(j.d);if(drops.length>150)drops.shift()}grow(j.x,j.y,j.r*j.r*(e(j.t)-e(a)))}dirty=true;if(j.f)break}
+ jobs=jobs.filter(j=>j.t<1);if(dirty){if(++fr%6===0)refine();g.setTransform(DP,0,0,DP,0,0);g.fillStyle='#23305e';g.fillRect(0,0,W,H);for(const d of drops){const p=d.p;g.fillStyle=d.c;g.beginPath();g.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.fill()}dirty=false}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+document.getElementById('save').onclick=()=>{const a=document.createElement('a');a.download='marbled-with-pratham-modi.png';a.href=cv.toDataURL();a.click()};
+</script></body></html>

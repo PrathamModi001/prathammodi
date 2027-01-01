@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi.</title>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--face:"Albert Sans",sans-serif}body{font:600 20px/1.4 var(--face);background:#fff}
+#stage{position:fixed;inset:0;overflow:hidden}
+.l{position:absolute;inset:0;transform-origin:0 0;background:var(--b);color:var(--f);display:none;padding:clamp(20px,4vw,70px);flex-direction:column;justify-content:center;gap:clamp(24px,4vh,48px)}
+.l>*{position:relative}.l h2{font-weight:700;font-size:clamp(42px,min(8.6vw,15.5vh),170px);line-height:.98;letter-spacing:-.045em;max-width:13.5em;text-wrap:balance}
+.dot{display:inline-block;width:.19em;height:.19em;border-radius:50%;margin-left:.05em;padding:0;border:0;background:var(--n);vertical-align:baseline;position:relative}.dot:after{content:"";position:absolute;inset:-18px;border-radius:50%}
+.l p{max-width:46ch;font-size:clamp(18px,1.6vw,24px)}
+</style></head><body>
+<div id="stage"></div><div id="len"></div>
+<script>
+const g='https://github.com/PrathamModi001',L=[
+['#fbfbfb','#0d0d0f',"I'm Pratham Modi, and I work on the part you never see",'Backend engineer, IIT Kanpur. Scroll into the full stop.'],
+['#ff4a1c','#2a0500','Two million people use it','A national learning platform at C3iHub. Up to 10,000 of them at the same moment.'],
+['#0f2e2b','#d5ffe6','Most of them have never had to think about it',"It's up 99.9% of the time. I like it that way."],
+['#ffd6e6','#8a0f3c','It used to answer in 450 ms, and now it takes 135','Indexes, a cleaner schema, sharding, a cache.'],
+['#1b3fd6','#ffe9c7','DeployMind lets 10% of people go first',`Then half, then everyone. It takes itself back if they hit errors. <a href="${g}/DeployMind">See the code</a>`],
+['#ffcf33','#3b2200','Apex pays a bill once, even if it arrives three times',`From Gmail, WhatsApp and Drive. Hackathon winner, 2024. <a href="${g}/apex">See the code</a>`],
+['#3d1230','#ffb7a1','ContextBridge lets two AI assistants share one train of thought',`So they stop breaking each other's code. <a href="${g}/ContextBridge">See the code</a>`],
+['#bfe6ff','#0a2a4a','Before this I kept 500 lessons live at once','Playpower Labs, and a B.Tech at PDEU Gandhinagar, 9.20 out of 10.'],
+['#0d0d0f','#fbfbfb','You could write the next sentence',`<a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a><br><a href="${g}">GitHub</a>, <a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a>, <a href="https://x.com/PrathamModii">X</a>`]];
+L.push(L[0]); // the last dot holds the first page, so it never ends
+const st=document.getElementById('stage'),N=L.length-1,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=L.map(([b,f,h,p],i)=>{const d=document.createElement('section');d.className='l';d.style.cssText=`--b:${b};--f:${f};--n:${(L[i+1]||L[1])[0]}`;const last=h.lastIndexOf(' ')+1;d.innerHTML=`<h2>${h.slice(0,last)}<span style="white-space:nowrap">${h.slice(last)}<button class="dot" aria-label="Go into the full stop"></button></span></h2><p>${p}</p>`;if(i===N)d.setAttribute('aria-hidden','true');st.append(d);d.querySelector('.dot').onclick=()=>{const a=scrollY,to=(i%N+1)*step,t0=performance.now();const go=t=>{const k=Math.min(1,(t-t0)/(calm?1:1500));scrollTo(0,a+(to-a)*k*k*(3-2*k));if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)};return d});
+let D=[],R,W,H,step;
+function measure(){W=innerWidth;H=innerHeight;R=Math.hypot(W,H)/2+2;step=H*1.5;document.getElementById('len').style.height=N*step+H+'px';D=el.map(d=>{d.style.transform='none';d.style.clipPath='none';d.style.display='flex';const r=d.querySelector('.dot').getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2,r:r.width/2}})}
+let s=0,last=0;
+function frame(n){const dt=Math.min(.05,(n-last)/1000);last=n;if(scrollY>=N*step-1){scrollTo(0,1);s-=N}const q=scrollY/step;s+=(q-s)*(1-Math.exp(-dt*10));s=Math.max(0,Math.min(N-.0001,s));
+ const i=Math.floor(s),f=Math.min(1,Math.max(0,(s-i-.14)/.84)),d=D[i],k0=d.r/R,sc=Math.pow(k0,1-f);// scale of the page inside the dot
+ // pure zoom about one fixed point: dot centre at f=0, screen centre at f=1
+ const px=(W/2-d.x/k0)/(1-1/k0),py=(H/2-d.y/k0)/(1-1/k0),cx=px+(d.x-px)*sc/k0,cy=py+(d.y-py)*sc/k0,so=sc/k0;
+ el.forEach((e,j)=>{const on=j===i||j===i+1;e.style.display=on?'flex':'none';if(!on)return;e.style.zIndex=j;e.style.pointerEvents=(j===i?f<.5:f>=.5)?'auto':'none';e.inert=!(j===i?f<.5:f>=.5);
+  if(j===i){e.style.clipPath='none';e.style.transform=f?`translate(${cx-d.x*so}px,${cy-d.y*so}px) scale(${so})`:'none';e.style.visibility=f>.995?'hidden':'visible'}
+  else{e.style.visibility='visible';e.style.clipPath=`circle(${R}px at 50% 50%)`;e.style.transform=`translate(${cx-W/2*sc}px,${cy-H/2*sc}px) scale(${sc})`}});
+ requestAnimationFrame(frame)}
+document.fonts.load('700 50px "Albert Sans"').finally(()=>{measure();addEventListener('resize',measure);requestAnimationFrame(frame)});
+</script></body></html>

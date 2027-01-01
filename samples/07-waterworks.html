@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi does the plumbing</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Tilt+Warp&display=swap" rel="stylesheet">
+<style>
+:root{--tile:#b9e4d6;--grout:#dff5ec;--pipe:#e5432b;--dark:#123a39;--water:#1c97e6;--brass:#ffc42e;--white:#f8fffb;--show:"Tilt Warp",sans-serif;--read:"Figtree",sans-serif;--out:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip}
+body{color:var(--dark);font:500 19px/1.48 var(--read);background-color:var(--tile);background-image:linear-gradient(var(--grout) 5px,transparent 5px),linear-gradient(90deg,var(--grout) 5px,transparent 5px);background-size:90px 90px}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:2px}:focus-visible{outline:4px solid var(--dark);outline-offset:4px;border-radius:8px}
+svg{display:block;overflow:visible}
+.hero{position:relative;height:100vh;height:100dvh;min-height:640px;overflow:clip}
+.hero>svg{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none}
+.txt{position:absolute;left:clamp(18px,3.4vw,54px);top:0;bottom:0;width:min(50vw,760px);display:flex;flex-direction:column;justify-content:space-between;padding:24px 0 36px;z-index:2;pointer-events:none}.txt a{pointer-events:auto}
+.top{display:flex;gap:24px;font-weight:700}
+h1{font:400 clamp(56px,8.2vw,150px)/.86 var(--show);letter-spacing:-.02em;color:var(--dark);text-wrap:balance}
+#say{font-size:clamp(20px,1.7vw,26px);line-height:1.3;max-width:27ch;font-weight:700;min-height:5.2em}
+.p{fill:none;stroke-linecap:round;stroke-linejoin:round}.p1{stroke:var(--dark);stroke-width:58}.p2{stroke:var(--pipe);stroke-width:48}.p3{stroke:#0e2f33;stroke-width:24}.p4{stroke:var(--water);stroke-width:24;transition:opacity .5s}.p5{stroke:#d6f0ff;stroke-width:5;stroke-dasharray:26 58;transition:opacity .4s}
+.dry{opacity:0}
+.valve:focus:not(:focus-visible){outline:none}.top a{white-space:nowrap}.valve{cursor:pointer;outline-offset:8px}.valve .wh{transition:transform .55s var(--out);transform-box:fill-box;transform-origin:center}.valve[aria-checked=false] .wh{transform:rotate(135deg)}
+.valve:hover .wh circle:first-child{fill:#ffd86e}
+section{padding:clamp(70px,8vw,130px) clamp(18px,3.4vw,54px)}
+h2{font:400 clamp(48px,6.6vw,112px)/.88 var(--show);letter-spacing:-.02em;text-wrap:balance}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:30px clamp(30px,6vw,100px);align-items:center}
+.job:nth-of-type(even){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.job:nth-of-type(even) .fx{order:-1}
+.job p{max-width:42ch;font-size:21px}.job h2+p{margin-top:22px}.job p+p{margin-top:12px}
+.d{background:var(--brass)}.a{background:var(--dark);color:var(--white)}.c{background:#ff9fb8}
+.fx svg{width:100%;height:auto}
+.seg{display:flex;gap:10px;margin-top:26px}.seg button{font:400 24px/1 var(--show);border:4px solid var(--dark);background:transparent;color:var(--dark);border-radius:99px;padding:14px 22px;cursor:pointer;transition:transform .14s var(--out)}.seg button:active{transform:scale(.96)}.seg [aria-pressed=true]{background:var(--dark);color:var(--brass)}
+input[type=range]{width:min(340px,100%);margin-top:26px;accent-color:var(--dark);height:30px;cursor:pointer}
+.log{background:var(--white)}.log ul{list-style:none;padding:0;margin-top:50px}.log li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 60px;border-top:5px solid var(--dark);padding:26px 0 40px}.log h3{font:400 clamp(28px,3vw,48px)/1 var(--show);margin-bottom:8px}.log p{max-width:56ch}
+.end{background:var(--water);color:var(--white)}.end h2{font-size:clamp(60px,10.5vw,184px)}.end .m{font:400 clamp(28px,4.8vw,84px)/1.1 var(--show);display:inline-block;margin:40px 0 24px;word-break:break-word}
+.links{display:flex;gap:26px;font-weight:700}
+.drop{animation:dr 1.5s infinite cubic-bezier(.5,0,.9,.5)}@keyframes dr{from{transform:translateY(0)}to{transform:translateY(var(--f,120px))}}
+@media(max-width:860px){.fx svg{overflow:hidden}.hero{height:auto;min-height:0;padding-bottom:0}.txt{position:static;width:auto;padding:20px 18px;gap:34px}.hero>svg{position:static;width:100%;height:auto}.job,.job:nth-of-type(even),.log li{grid-template-columns:minmax(0,1fr)}.job:nth-of-type(even) .fx{order:0}#say{min-height:3.9em}}
+@media(prefers-reduced-motion:reduce){.drop{animation:none}*{transition:none!important}}
+</style></head>
+<body>
+<header class="hero">
+<div class="txt"><div class="top"><span>Backend engineer, IIT Kanpur</span><a href="mailto:prathammodi001@gmail.com">Email me</a></div><h1>Pratham Modi does the plumbing.</h1><p id="say" aria-live="polite">You turn the tap, water comes out. Two million people do. Try shutting a valve.</p></div>
+<svg viewBox="560 0 780 810" id="net"><g id="pipes"></g>
+ <g id="tap"><path d="M918 566H1002V600H982V640H938V600H918Z" fill="#ffc42e" stroke="#123a39" stroke-width="6" stroke-linejoin="round"/></g>
+ <rect id="jet" x="949" y="640" width="22" height="130" fill="#1c97e6"/>
+ <g><clipPath id="gl"><path d="M868 664H1052L1032 792H888Z"/></clipPath><g clip-path="url(#gl)"><path d="M860 660H1060V800H860Z" fill="#f8fffb" opacity=".65"/><path id="lev" d="" fill="#1c97e6"/></g><path d="M866 660L888 792H1032L1054 660" fill="none" stroke="#123a39" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></g></svg>
+</header>
+<section class="job d"><div><h2>DeployMind, a mixer tap.</h2><p>New software is hot water. You don't open it all the way and put your hand in. Let in a little, feel it, then a bit more.</p><p>If it scalds, it turns itself off. Zero downtime, 200+ tests. <a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p><div class="seg" role="group" aria-label="Share of new version"><button aria-pressed="true" data-m=".1">10%</button><button aria-pressed="false" data-m=".5">50%</button><button aria-pressed="false" data-m="1">100%</button></div></div>
+<div class="fx"><svg viewBox="0 0 640 520" role="img" aria-label="Two taps, old and new, filling one basin"><path class="p p1" d="M150 -140V120M490 -140V120"/><path class="p" stroke="#1c97e6" stroke-width="48" d="M150 -140V120"/><path class="p p2" d="M490 -140V120"/><path d="M104 110H196V150H174V196H126V150H104ZM444 110H536V150H514V196H466V150H444Z" fill="#f8fffb" stroke="#123a39" stroke-width="6" stroke-linejoin="round"/><g font-family="Tilt Warp" font-size="30" fill="#123a39"><text x="208" y="146">Old</text><text x="368" y="146">New</text></g><rect id="sO" x="134" y="196" width="32" height="200" fill="#1c97e6"/><rect id="sN" x="474" y="196" width="32" height="200" fill="#e5432b"/><path id="bas" d="M34 372H606Q590 500 470 500H170Q50 500 34 372Z" stroke="#123a39" stroke-width="8"/><path d="M10 372H630" stroke="#123a39" stroke-width="16" stroke-linecap="round"/></svg></div></section>
+<section class="job a"><div><h2>Apex, the strainer.</h2><p>Invoices pour in from Gmail, WhatsApp and Drive, and plenty of them are the same invoice. Apex catches the copies. One drop gets through.</p><p>Hackathon winner, 2024. <a href="https://github.com/PrathamModi001/apex">See the code</a></p></div>
+<div class="fx"><svg viewBox="0 0 640 520" role="img" aria-label="Three drops fall on a strainer and one passes through"><g font-family="Tilt Warp" font-size="28" fill="#f8fffb" text-anchor="middle"><text x="170" y="36">Gmail</text><text x="320" y="36">WhatsApp</text><text x="470" y="36">Drive</text></g><g fill="#1c97e6" stroke="#f8fffb" stroke-width="5" style="--f:182px"><path class="drop" d="M170 62Q196 98 188 116Q170 136 152 116Q144 98 170 62Z"/><path class="drop" d="M320 62Q346 98 338 116Q320 136 302 116Q294 98 320 62Z"/><path class="drop" d="M470 62Q496 98 488 116Q470 136 452 116Q444 98 470 62Z"/></g><path d="M90 250H550L410 372H230Z" fill="#ffc42e" stroke="#f8fffb" stroke-width="7" stroke-linejoin="round"/><path d="M60 250H580" stroke="#f8fffb" stroke-width="18" stroke-linecap="round"/><g fill="#123a39"><circle cx="200" cy="290" r="8"/><circle cx="240" cy="290" r="8"/><circle cx="280" cy="290" r="8"/><circle cx="320" cy="290" r="8"/><circle cx="360" cy="290" r="8"/><circle cx="400" cy="290" r="8"/><circle cx="440" cy="290" r="8"/><circle cx="250" cy="326" r="8"/><circle cx="290" cy="326" r="8"/><circle cx="350" cy="326" r="8"/><circle cx="390" cy="326" r="8"/></g><path class="drop" style="--f:110px" d="M320 372Q346 408 338 426Q320 446 302 426Q294 408 320 372Z" fill="#1c97e6" stroke="#f8fffb" stroke-width="5"/></svg></div></section>
+<section class="job c"><div><h2>Context Bridge, one level.</h2><p>Join two tanks at the bottom and they always agree. ContextBridge joins two AI assistants the same way. When one changes the code, the other already knows.</p><p><a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p><label>Fill the left one. Watch the right.<br><input type="range" id="lv" min="10" max="92" value="38"></label></div>
+<div class="fx"><svg viewBox="0 0 640 520" role="img" aria-label="Two joined tanks with the same water level"><path class="p p1" d="M150 440V484H490V440"/><path class="p p2" d="M150 440V484H490V440"/><path class="p" stroke="#1c97e6" stroke-width="24" d="M150 440V484H490V440"/><g fill="#f8fffb"><path d="M50 40H250V440H50ZM390 40H590V440H390Z"/></g><rect id="tL" x="50" y="40" width="200" height="400" fill="#1c97e6"/><rect id="tR" x="390" y="40" width="200" height="400" fill="#1c97e6"/><path d="M50 40V440H250V40M390 40V440H590V40" fill="none" stroke="#123a39" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div></section>
+<section class="log"><h2>Jobs on the books.</h2><ul><li><div><h3>C3iHub, IIT Kanpur</h3><p>July 2025 to now</p></div><p>The mains. 2M+ people on the national learning platform, 10,000+ at once, flowing 99.9% of the time. Queries used to take 450 ms and now take 135. Gauges on 15+ services, so we find the leak before the ceiling does.</p></li><li><div><h3>Playpower Labs</h3><p>November 2024 to June 2025</p></div><p>Live tutoring, 500+ sessions at once, under 50 ms each. Search across 100K+ documents. Pages from 3.2 seconds down to 1.9.</p></li><li><div><h3>Apprenticeship</h3><p>August 2021 to June 2025</p></div><p>B.Tech in computer science, PDEU Gandhinagar, 9.20 out of 10. An IEEE paper on encryption. Winner, Decentralized AI Buildathon 2024.</p></li></ul></section>
+<section class="end"><h2>Something dripping?</h2><a class="m" href="mailto:prathammodi001@gmail.com">prathammodi001<wbr>@gmail.com</a><div class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></section>
+<script>
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,X=[720,960,1200];
+const P=[['in','M960 -40V150'],...X.map((x,i)=>['v'+i,i===1?'M960 150V500':`M960 150H${x}V500H960`]),['out','M960 500V570']];
+const L=(c,f=()=>'')=>P.map(([k,d])=>`<path class="p ${c}" data-k="${k}" d="${d}" ${f(k)}/>`).join('');
+$('#pipes').innerHTML=L('p1')+L('p2')+L('p3')+L('p4')+L('p5')+X.map((x,i)=>`<g class="valve" role="switch" tabindex="0" aria-checked="true" aria-label="Valve ${i+1}" data-i="${i}"><rect x="${x-40}" y="282" width="80" height="86" rx="12" fill="#e5432b" stroke="#123a39" stroke-width="6"/><g class="wh"><circle cx="${x}" cy="325" r="52" fill="#ffc42e" stroke="#123a39" stroke-width="6"/><circle cx="${x}" cy="325" r="30" fill="#e5432b" stroke="#123a39" stroke-width="6"/><path d="M${x} 274V376M${x-51} 325H${x+51}" stroke="#123a39" stroke-width="10"/><circle cx="${x}" cy="325" r="11" fill="#ffc42e" stroke="#123a39" stroke-width="5"/></g></g>`).join('');
+const open=[1,1,1];let lvl=.72,off={in:0,v0:0,v1:0,v2:0,out:0};
+const says=['You closed all three. That one\'s on you.','Two down. One pipe is carrying everybody, and the glass hasn\'t noticed.','One down. The water just went the other way round. Nobody called.','You turn the tap, water comes out. Two million people do. Try shutting a valve.'];
+function upd(){const n=open.reduce((a,b)=>a+b);$('#say').textContent=says[n];document.querySelectorAll('.p4,.p5').forEach(p=>{const k=p.dataset.k;p.classList.toggle('dry',k[0]==='v'?!open[+k[1]]:n===0&&k==='out')})}
+document.querySelectorAll('.valve').forEach(v=>{const t=()=>{const i=+v.dataset.i;open[i]^=1;v.setAttribute('aria-checked',!!open[i]);upd()};v.onclick=t;v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
+const mix=$('#bas');let m=.1,mt=.1;document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mt=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(o=>o.setAttribute('aria-pressed',o===b))});
+const A=[28,151,230],B=[229,67,43];let l=38,r=38,rv=0,last=performance.now();
+function f(now){const dt=Math.min(.05,(now-last)/1000);last=now;const n=open.reduce((a,b)=>a+b);
+ if(!calm)for(const k in off){const s=k[0]==='v'?(open[+k[1]]?3/n:0):n?1.6:0;off[k]-=dt*120*s}document.querySelectorAll('.p5').forEach(p=>p.style.strokeDashoffset=off[p.dataset.k]);
+ lvl+=((n?.76:0)-lvl)*dt*(n?1.4:.5);$('#jet').style.opacity=n?1:0;const y=792-lvl*128,w=calm||lvl<.02?0:3*Math.sin(now/240);$('#lev').setAttribute('d',`M850 ${y+w}Q905 ${y-w*2} 960 ${y}T1070 ${y-w}V800H850Z`);
+ m+=(mt-m)*dt*4;const a=32*(1-m),b=32*m;$('#sO').setAttribute('width',a);$('#sO').setAttribute('x',150-a/2);$('#sN').setAttribute('width',b);$('#sN').setAttribute('x',490-b/2);mix.setAttribute('fill','rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*m))+')');
+ l+=(+$('#lv').value-l)*dt*9;rv+=((l-r)*46-rv*5)*dt;r+=rv*dt;for(const[id,v]of[['#tL',l],['#tR',r]]){const q=Math.max(0,Math.min(99,v))*4;$(id).setAttribute('height',q);$(id).setAttribute('y',440-q)}
+ requestAnimationFrame(f)}requestAnimationFrame(f);
+</script></body></html>

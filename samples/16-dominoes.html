@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, don't touch the first one</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gantari:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#c3dc7a;--ink:#16321f;--show:"Bagel Fat One",sans-serif;--face:"Gantari",sans-serif}body{background:var(--bg);color:var(--ink);font:500 20px/1.42 var(--face)}
+canvas{position:fixed;inset:0;width:100%;height:100%}main{position:relative;pointer-events:none}section{height:230vh}section:last-child{height:130vh}
+.top{position:fixed;z-index:3;inset:0 0 auto;padding:clamp(18px,2.6vw,40px);pointer-events:none}a,button{pointer-events:auto}
+.in{position:sticky;top:0;height:100vh;height:100dvh;padding:clamp(18px,2.6vw,40px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+h1,h2{font:400 clamp(44px,5.8vw,108px)/.9 var(--show);letter-spacing:-.01em;max-width:20ch;text-wrap:balance;margin-bottom:14px}.in p{max-width:42ch}
+#go{margin-top:18px;border:0;background:#e8341c;color:#fff8e6;font:400 25px/1 var(--show);padding:17px 26px 18px;border-radius:12px;transition:transform .14s}#go:active{transform:scale(.96)}.links{margin-top:12px;font-weight:700}
+</style><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head><body>
+<canvas id="c" aria-hidden="true"></canvas><div class="top"><span>Pratham Modi, backend engineer</span><a href="mailto:prathammodi001@gmail.com">Email me</a></div>
+<main>
+<section><div class="in"><h1>One thing goes wrong.</h1><p>That's all it takes. Most systems are a very long row of dominoes.</p><button id="go">Push the first one</button></div></section>
+<section><div class="in"><h2>Mine have gaps.</h2><p>At C3iHub, IIT Kanpur, one of 15+ services can fall over and two million people never feel it. Up 99.9% of the time.</p></div></section>
+<section><div class="in"><h2>Ten lanes, one goes first.</h2><p>DeployMind tips 10% of the traffic into a new version. Then half. Then the rest. <a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></section>
+<section><div class="in"><h2>Three in, one out.</h2><p>Apex gets the same invoice from Gmail, WhatsApp and Drive. Only one carries on. Hackathon winner, 2024. <a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></section>
+<section><div class="in"><h2>Nobody collides.</h2><p>ContextBridge shows two AI assistants each other's live edits, so they stop before they meet. <a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></section>
+<section><div class="in"><h2>Your push.</h2><p><a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a></p><p class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></p></div></section>
+</main>
+<script type="module">
+import * as T from 'three';
+await document.fonts.load('90px "Bagel Fat One"').catch(()=>{});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,secs=[...document.querySelectorAll('section')];
+const INK='#16321f',CR='#fff8e6',RED='#e8341c',YEL='#ffc414',BLU='#2459e0',PNK='#ff9cc2';
+// every domino knows the scroll moment it falls: [x,z,yaw,when,front colour,back colour]
+const D=[],GAP=68,put=(k,x,z,y,t,a,b=a,end=0)=>D.push([k*GAP+x,z,y,t,a,b,end]);
+function text(s,cols,rows){const c=document.createElement('canvas');c.width=cols;c.height=rows;const g=c.getContext('2d',{willReadFrequently:true});let f=100;g.font=`${f}px "Bagel Fat One"`;f=Math.min(f*(cols-3)/g.measureText(s).width,rows*1.18);g.font=`${f}px "Bagel Fat One"`;g.textAlign='center';g.textBaseline='middle';g.fillText(s,cols/2,rows*.54);const d=g.getImageData(0,0,cols,rows).data;return(x,y)=>d[(y*cols+x)*4+3]>110}
+{const C=74,Rw=26,hit=text('modi',C,Rw);for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){const h=hit(x,y);put(0,(x-C/2)*.82,(y-Rw/2)*1.12,0,.16+x/C*.62+Math.abs(y-Rw/2)*.0035,h?RED:CR)}}
+{for(let i=0;i<24;i++)put(1,-34+i*.92,0,0,1.0+i*.011,i===0?YEL:RED,undefined,i===23);const C=30,Rw=20;for(let y=0;y<Rw;y++)for(let x=0;x<C;x++)put(1,-6.5+x*.92,(y-Rw/2+.5)*1.25,0,99,[BLU,CR,YEL,PNK][(x+y)%4])}
+{const rank=[6,2,8,4,0,7,1,9,3,5];for(let l=0;l<10;l++){const r=rank[l],t=r===0?2.12:r<5?2.36+r*.01:2.6+r*.008;for(let i=0;i<46;i++)put(2,-24+i*1.0,(l-4.5)*2.1,0,t+i*.0042,r===0?YEL:r<5?PNK:CR,undefined,i===45)}}
+{const cv=(u,s)=>{const e=u*u*(3-2*u);return s*11*(1-e)};for(const s of[-1,0,1])for(let i=0;i<30;i++){const u=i/30,z=cv(u,s),z2=cv((i+1)/30,s);if(s&&i>26)continue;put(3,-28+i*.95,z,-Math.atan2(z2-z,.95),3.12+i*.0085+(s?0:.0),s===0?RED:s<0?BLU:YEL,undefined,s&&i===26)}for(let i=0;i<32;i++)put(3,.5+i*.95,0,0,3.12+(30+i)*.0085,RED,undefined,i===31)}
+{for(const s of[-1,1])for(let i=0;i<44;i++){const a=Math.PI*(1.0-i/44*.93),r=17,x=s*(-9+Math.cos(a)*0-0),th=i/43;/* two S-bends heading for the middle */const px=-30+th*28.4,pz=Math.sin(th*Math.PI*2)*6*(1-th*.3),q=(i+1)/43,nx=-30+q*28.4,nz=Math.sin(q*Math.PI*2)*6*(1-q*.3);put(4,s<0?px:-px,s<0?pz:-pz,s<0?-Math.atan2(nz-pz,nx-px):Math.PI-Math.atan2(nz-pz,nx-px),4.12+i*.0105,s<0?BLU:PNK,undefined,i===43)}put(4,0,0,Math.PI/2,99,YEL)}
+{const C=70,Rw=26,hit=text('hello',C,Rw);for(let y=0;y<Rw;y++)for(let x=0;x<C;x++)put(5,(x-C/2)*.82,(y-Rw/2)*1.12,0,5.02+x/C*.36+Math.abs(y-Rw/2)*.002,CR,hit(x,y)?RED:CR)}
+const n=D.length,G=new T.InstancedBufferGeometry().copy(new T.BoxGeometry(.24,1.9,.92).translate(-.12,.95,0));G.instanceCount=n;
+const at=(k,s,f)=>{const a=new Float32Array(n*s);D.forEach((d,i)=>a.set(f(d),i*s));G.setAttribute(k,new T.InstancedBufferAttribute(a,s))},col=h=>{const c=new T.Color(h);return[c.r,c.g,c.b]};at('o',4,d=>[d[0],d[1],d[2],d[3]]);at('ca',3,d=>col(d[4]));at('cb',3,d=>col(d[5]));at('en',1,d=>[d[6]?1:0]);
+const un={F:{value:0},L:{value:new T.Vector3(-.5,1,.45).normalize()},sh:{value:0}};
+const vs=`attribute vec4 o;attribute vec3 ca,cb;attribute float en;uniform float F,sh;uniform vec3 L;varying vec3 c;
+void main(){float u=clamp((F-o.w)/.045,0.,1.);float a=u*u*(1.+.0*u)*mix(1.19,1.5708,en);float s=sin(a),k=cos(a);vec3 p=position;vec3 q=vec3(p.x*k+p.y*s,-p.x*s+p.y*k,p.z);vec3 nn=vec3(normal.x*k+normal.y*s,-normal.x*s+normal.y*k,normal.z);
+ float cy=cos(o.z),sy=sin(o.z);q=vec3(q.x*cy+q.z*sy,q.y,-q.x*sy+q.z*cy);nn=vec3(nn.x*cy+nn.z*sy,nn.y,-nn.x*sy+nn.z*cy);q+=vec3(o.x,0.,o.y);
+ vec3 b=normal.x<-.5?cb:ca;c=b*(.56+.5*max(0.,dot(nn,L)));if(sh>.5){q.x-=q.y*L.x/L.y;q.z-=q.y*L.z/L.y;q.y=.01;c=vec3(.235,.41,.10);}gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`;
+const fs=`varying vec3 c;void main(){gl_FragColor=vec4(c,1.);
+#include <colorspace_fragment>
+}`,mat=v=>new T.ShaderMaterial({uniforms:{...un,sh:{value:v}},vertexShader:vs,fragmentShader:fs,side:T.DoubleSide});
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));const S=new T.Scene();S.background=new T.Color('#c3dc7a');for(const v of[1,0]){const m=new T.Mesh(G,mat(v));m.frustumCulled=false;S.add(m)}
+const cam=new T.PerspectiveCamera(30,1,1,600);/* camera per scene: offset from the scene centre, then look offset */
+const V=[[0,70,62,0,13],[16,38,50,-9,9],[-8,52,50,-5,7],[-6,46,48,-6,8],[6,44,50,-3,8],[0,58,52,0,7]];
+const size=()=>{R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+document.getElementById('go').onclick=()=>{const a=scrollY,b=secs[0].offsetHeight*.84,t0=performance.now();const g=t=>{const k=Math.min(1,(t-t0)/3200);scrollTo(0,a+(b-a)*k);if(k<1&&!stop)requestAnimationFrame(g)};let stop=false;addEventListener('wheel',()=>stop=true,{once:true});calm?scrollTo(0,b):requestAnimationFrame(g)};
+let s=0,last=0;const E=x=>x*x*x*(x*(6*x-15)+10);
+R.setAnimationLoop(t=>{const d=Math.min(.05,(t-last)/1000);last=t;const q=Math.min(V.length-.001,scrollY/secs[0].offsetHeight);s+=(q-s)*(1-Math.exp(-d*8));un.F.value=s;S.children.forEach(m=>m.material.uniforms.F.value=s);
+ const i=Math.min(V.length-1,Math.floor(s)),j=Math.min(V.length-1,i+1),f=E(Math.max(0,Math.min(1,(s-i-.84)/.16))),v=V[i].map((a,k)=>a+(V[j][k]-a)*f),x=(i+(j-i)*f)*GAP,a=innerWidth/innerHeight,z=Math.max(1,1.7/a);
+ cam.position.set(x+v[0]*z,v[1]*z,v[2]*z);cam.lookAt(x+(a<1?v[3]*.4:v[3]),0,a<1?14:v[4]);R.render(S,cam)});
+</script><script src="base.js"></script></body></html>

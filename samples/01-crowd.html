@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, and two million people</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--grass:#1f7a45;--white:#fbfff6;--yolk:#ffd91a;--ink:#0c2b19;--face:"Funnel Display",sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{background:var(--grass);color:var(--white);font-family:var(--face);font-size:18px;line-height:1.5}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{position:relative;pointer-events:none}
+section{height:170vh}
+.in{position:sticky;top:0;height:100vh;height:100dvh;padding:clamp(20px,3vw,44px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.in>*{max-width:25ch}
+.card{background:var(--ink);border-radius:18px;padding:26px 28px 28px;max-width:min(420px,100%)}
+h2{font-weight:800;font-size:clamp(34px,3.6vw,56px);line-height:1;letter-spacing:-.025em;margin-bottom:14px;text-wrap:balance}
+.card p+p{margin-top:12px}
+.hero .in{align-items:stretch;justify-content:space-between}
+.hero .in>*{max-width:none}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.top{display:flex;justify-content:space-between;gap:24px;font-weight:600}
+.lede{font-size:clamp(24px,2.7vw,42px);line-height:1.12;font-weight:600;letter-spacing:-.02em;max-width:24ch!important;text-wrap:balance}
+a{white-space:nowrap;color:inherit;pointer-events:auto;text-underline-offset:.18em;text-decoration-thickness:2px}
+a:hover{color:var(--yolk)}a:focus-visible{outline:3px solid var(--yolk);outline-offset:4px;border-radius:4px}
+.n{color:var(--yolk)}
+.big a{white-space:normal}.big{font-size:clamp(30px,4vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.05;word-break:break-word}
+.last{height:100vh;height:100dvh}.last .card{max-width:min(620px,100%)}
+.links{display:flex;gap:22px;margin-top:18px;font-weight:600;flex-wrap:wrap}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section class="hero"><div class="in">
+  <h1>Pratham Modi</h1>
+  <div class="top"><span>Backend engineer, IIT Kanpur</span><a href="mailto:prathammodi001@gmail.com">Email me</a></div>
+  <p class="lede">There are 20,000 people on this field. Each one stands for a hundred.</p>
+</div></section>
+<section><div class="in"><div class="card"><h2>That makes two million.</h2><p>It's how many people use the national learning platform I work on at C3iHub. Up to 10,000 of them are connected at the same moment.</p><p>Move your cursor through them, or a finger. They'll make room.</p></div></div></section>
+<section><div class="in"><div class="card"><h2>Moving them is the scary part.</h2><p>So <a href="https://github.com/PrathamModi001/DeployMind">DeployMind</a> doesn't move everyone. A new version goes out to <b class="n">10%</b> first, and the rest stay exactly where they are.</p></div></div></section>
+<section><div class="in"><div class="card"><h2>Nobody fell over? <span class="n">Half.</span></h2><p>It watches the error rate the whole way across. If something breaks, everyone walks back on their own, with no one awake to tell them.</p></div></div></section>
+<section><div class="in"><div class="card"><h2>Then <span class="n">everyone.</span></h2><p>Zero downtime, 200+ tests, EC2 or Kubernetes. I built it so a deploy could be boring.</p></div></div></section>
+<section><div class="in"><div class="card"><h2>One at a time, and only once.</h2><p><a href="https://github.com/PrathamModi001/apex">Apex</a> reads invoices from Gmail, WhatsApp and Drive. The same bill often arrives three ways. It gets paid one way.</p><p>It won the hackathon I built it for.</p></div></div></section>
+<section><div class="in"><div class="card"><h2>Two crowds, one bridge.</h2><p><a href="https://github.com/PrathamModi001/ContextBridge">ContextBridge</a> keeps AI assistants looking at the same live code, so two of them can't quietly break each other's work.</p></div></div></section>
+<section class="last"><div class="in"><div class="card"><h2>Add one more person.</h2><p class="big"><a href="mailto:prathammodi001@gmail.com">prathammodi001<wbr>@gmail.com</a></p><div class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></div></div></section>
+</main>
+<script type="module">
+import * as T from 'three';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+const N=20000, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+await document.fonts.load('800 100px "Funnel Display"').catch(()=>{});
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+const scene=new T.Scene(), cam=new T.PerspectiveCamera(35,1,4,4000);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ---- formations: each is {p:Float32Array(N*3), f:Float32Array(N)} (f = wears yellow)
+const make=(fn,sort=true)=>{let a=[];for(let i=0;i<N;i++)a.push(fn(i));
+  if(sort)a.sort((u,v)=>Math.round(u[0]/14)-Math.round(v[0]/14)||u[2]-v[2]);
+  const p=new Float32Array(N*3),f=new Float32Array(N);a.forEach((q,i)=>{p.set(q.slice(0,3),i*3);f[i]=q[3]||0});return{p,f}};
+function text(lines,width,res,lh,yellow){const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
+  let fs=100;g.font=`800 ${fs}px "Funnel Display"`;const w=Math.max(...lines.map(l=>g.measureText(l).width));fs*=res/w;
+  c.width=res+4;c.height=Math.ceil(fs*lh*lines.length+fs*.3);g.font=`800 ${fs}px "Funnel Display"`;g.textAlign='center';
+  lines.forEach((l,i)=>g.fillText(l,c.width/2,fs*(.86+i*lh)));
+  const d=g.getImageData(0,0,c.width,c.height).data,pts=[];
+  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>120)pts.push([x,y]);
+  for(let i=pts.length-1;i>0;i--){const j=rnd()*(i+1)|0;[pts[i],pts[j]]=[pts[j],pts[i]]}
+  const s=width/res;return make(i=>{const q=pts[i%pts.length];return[(q[0]-c.width/2+(rnd()-.5)*.7)*s,0,(q[1]-c.height/2+(rnd()-.5)*.7)*s,yellow?1:0]})}
+const rank=Array.from({length:N},rnd), slot=[];
+for(let i=0;i<N;i++)slot.push([(i%125)*.72-45+(rnd()-.5)*.4,(i/125|0)*.8-64+(rnd()-.5)*.4]);
+const canary=p=>make(i=>{const go=rank[i]<p;return[slot[i][0]+(go?58:-58),0,slot[i][1],go?1:0]},false);
+const snake=()=>make(i=>{if(i===N-1)return[140,0,61,1];const row=i/910|0,k=i%910,x=(k/7|0)*1.5-97,z=row*6.1-66+(k%7)*.62;return[(row%2?-x:x)+(rnd()-.5)*.3,0,z+(rnd()-.5)*.2,0]},false);
+const disc=(cx,r)=>{const a=rnd()*6.283,q=Math.sqrt(rnd())*r;return[cx+Math.cos(a)*q,0,Math.sin(a)*q]};
+const bridge=()=>make(i=>{if(i<8200)return[...disc(-88,44),1];if(i<16400)return[...disc(88,44),0];const x=rnd()*104-52;return[x,15*Math.cos(x/52*1.5708),(rnd()-.5)*13,rnd()<.5-x/104?1:0]});
+const F=[text(['PRATHAM','MODI'],250,290,.78),make(()=>[(rnd()-.5)*330,0,(rnd()-.5)*250-40]),canary(.1),canary(.5),canary(1),snake(),bridge(),text(['hi.'],150,210,.9,true)];
+// camera: position, look-at. lx shifts the scene right so copy has room on wide screens
+const C=[[0,262,92,0,0,16],[0,34,92,0,0,8],[-30,232,205,-38,0,12],[-30,232,205,-38,0,12],[-30,232,205,-38,0,12],[-36,225,200,-46,0,14],[-34,160,305,-44,0,30],[-44,230,120,-56,0,10]];
+
+// ---- one little person: body, head, painted-on shadow
+const part=(g,k)=>{g=g.index?g.toNonIndexed():g;g.deleteAttribute('uv');g.setAttribute('part',new T.BufferAttribute(new Float32Array(g.attributes.position.count).fill(k),1));return g};
+const body=part(new T.CylinderGeometry(.3,.46,1.6,7,1).translate(0,.8,0),0), head=part(new T.IcosahedronGeometry(.36,1).translate(0,1.95,0),1);
+const sh=part(new T.PlaneGeometry(2.3,.8).rotateX(-Math.PI/2).translate(1.1,.03,-.15),2);
+const G=new T.InstancedBufferGeometry();const m=mergeGeometries([body,head,sh]);for(const k in m.attributes)G.setAttribute(k,m.attributes[k]);G.instanceCount=N;
+const ia=(n,arr,s)=>G.setAttribute(n,new T.InstancedBufferAttribute(arr,s).setUsage(T.DynamicDrawUsage));
+ia('pA',new Float32Array(F[0].p),3);ia('pB',new Float32Array(F[1].p),3);ia('fA',new Float32Array(F[0].f),1);ia('fB',new Float32Array(F[1].f),1);
+const shirts=['#ffffff','#ffffff','#f3f6e4','#8fd0ff','#ff9ec4','#ff7a3d','#1b2a6b','#e23b3b'].map(h=>new T.Color(h)),skins=['#5b3620','#7a4a2c','#9a6340','#c08a5e'].map(h=>new T.Color(h));
+const sc=new Float32Array(N*3),sk=new Float32Array(N*3),rr=new Float32Array(N);
+for(let i=0;i<N;i++){const a=shirts[rnd()*shirts.length|0],b=skins[rnd()*4|0];sc.set([a.r,a.g,a.b],i*3);sk.set([b.r,b.g,b.b],i*3);rr[i]=rnd()}
+ia('shirt',sc,3);ia('skin',sk,3);ia('rr',rr,1);
+const U={uT:{value:0},time:{value:0},mouse:{value:new T.Vector3(999,0,999)},intro:{value:calm?1:0}};
+const M=new T.ShaderMaterial({uniforms:U,vertexShader:`
+attribute float part,fA,fB,rr;attribute vec3 pA,pB,shirt,skin;uniform float uT,time,intro;uniform vec3 mouse;varying vec3 col;
+void main(){float t=clamp(uT*1.7-rr*.7,0.,1.);t=t*t*(3.-2.*t);vec3 p=mix(pA,pB,t);
+ float far=(1.-smoothstep(0.,1.,clamp(intro*1.8-rr*.8,0.,1.)));p.xz+=normalize(vec2(rr-.5,fract(rr*57.)-.5)+.001)*far*190.;
+ vec2 d=p.xz-mouse.xz;float l=length(d);p.xz+=d/(l+.01)*12.*smoothstep(17.,0.,l);
+ float moving=max(smoothstep(0.,.15,t)*smoothstep(1.,.85,t)*step(.5,length(pA-pB)),step(.001,far));
+ float hop=abs(sin(time*9.+rr*40.))*.55*moving;
+ float a=rr*6.28,y=position.y;vec3 q=position;if(part<1.5){q.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*q.xz;q.y=y+hop;}
+ float flag=mix(fA,fB,t);vec3 shirtc=mix(shirt,vec3(1.,.68,.01),flag);
+ vec3 n=normal;float lit=.72+.34*dot(n,normalize(vec3(-.5,.7,.5)));
+ col=part<.5?shirtc*lit:part<1.5?(position.y>1.93&&(rr>.16||flag>.5)?shirtc*(lit+.06):skin*lit):vec3(.006,.10,.035);
+ if(part>1.5&&p.y>.5)q*=0.;
+ gl_Position=projectionMatrix*viewMatrix*vec4(p+q*1.12,1.);}`,
+fragmentShader:`varying vec3 col;void main(){gl_FragColor=vec4(col,1.);
+#include <colorspace_fragment>
+}`});
+const people=new T.Mesh(G,M);people.frustumCulled=false;scene.add(people);
+// mown stripes
+const gc=document.createElement('canvas');gc.width=2;gc.height=1;const gx=gc.getContext('2d');gx.fillStyle='#1f7a45';gx.fillRect(0,0,1,1);gx.fillStyle='#248350';gx.fillRect(1,0,1,1);
+const tx=new T.CanvasTexture(gc);tx.magFilter=T.NearestFilter;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(72,1);tx.colorSpace=T.SRGBColorSpace;tx.generateMipmaps=false;tx.minFilter=T.LinearFilter;
+const ground=new T.Mesh(new T.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:tx}));scene.add(ground);
+// the gate everybody in the queue is waiting for
+const gate=new T.Group(),gm=new T.MeshBasicMaterial({color:'#ffd91a'});[[0,-5],[0,5]].forEach(([x,z])=>{const b=new T.Mesh(new T.BoxGeometry(1.4,9,1.4),gm);b.position.set(x,4.5,z);gate.add(b)});
+const bar=new T.Mesh(new T.BoxGeometry(1.4,1.6,11.4),gm);bar.position.y=9;gate.add(bar);gate.position.set(118,0,61);scene.add(gate);
+
+const ray=new T.Raycaster(),ptr=new T.Vector2(9,9),hit=new T.Vector3(),pl=new T.Plane(new T.Vector3(0,1,0),0),mt=new T.Vector3(999,0,999);
+addEventListener('pointermove',e=>ptr.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2));
+let asp=1;const size=()=>{asp=innerWidth/innerHeight;R.setSize(innerWidth,innerHeight,false);cam.aspect=asp;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+let seg=-1,s=0;const clock=new T.Clock(),sec=()=>document.querySelector('section').offsetHeight,E=x=>x*x*(3-2*x);
+function setSeg(i){seg=i;const a=G.attributes,n=Math.min(i+1,F.length-1);a.pA.array.set(F[i].p);a.fA.array.set(F[i].f);a.pB.array.set(F[n].p);a.fB.array.set(F[n].f);['pA','pB','fA','fB'].forEach(k=>a[k].needsUpdate=true)}
+R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);U.time.value+=dt;U.intro.value=Math.min(1,U.intro.value+dt/2.6);
+  const goal=Math.min(scrollY/sec(),F.length-1);s+=(goal-s)*(1-Math.exp(-dt*7));
+  const i=Math.min(Math.floor(s+1e-4),F.length-1),f=Math.max(0,s-i);if(i!==seg)setSeg(i);
+  const t=Math.min(1,Math.max(0,(f-.3)/.65));U.uT.value=t;
+  const a=C[i],b=C[Math.min(i+1,C.length-1)],e=E(t),c=a.map((v,k)=>v+(b[k]-v)*e),narrow=asp<1.2,z=Math.max(1,1.62/asp),hi=i===0?1-e:0;
+  const lx=narrow?0:c[3],pz=narrow?c[5]+28*(1-hi):c[5],zz=i===1&&t<.01?Math.min(z,1.2):z;
+  cam.position.set((narrow?0:c[0])+(lx-c[3]),c[1]*zz,c[2]*zz+(narrow?20:0));cam.lookAt(lx,0,pz);
+  const g=i===4?E(t):i===5?1-E(t):0;gate.scale.setScalar(Math.max(.001,g));
+  ray.setFromCamera(ptr,cam);if(Math.abs(ptr.x)<=1&&ray.ray.intersectPlane(pl,hit))mt.copy(hit);U.mouse.value.lerp(mt,1-Math.exp(-dt*9));
+  R.render(scene,cam)});
+</script>
+</body></html>

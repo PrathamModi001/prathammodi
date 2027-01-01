@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, from both sides</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#eceff3;--ink:#14161c;--hot:#f0361a;--face:"Archivo",sans-serif}
+body{background:var(--bg);color:var(--ink);font:500 19px/1.45 var(--face)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}canvas:active{cursor:grabbing}
+main{position:relative;pointer-events:none}section{height:190vh}a{pointer-events:auto}
+.in{position:sticky;top:0;height:100vh;height:100dvh;padding:clamp(18px,2.6vw,40px);display:flex;flex-direction:column;justify-content:flex-end}
+.in p{max-width:34ch;font-size:clamp(19px,1.7vw,26px);line-height:1.28;text-wrap:balance}.in p+p{margin-top:10px}
+section:nth-child(even) .in{align-items:flex-end}section:nth-child(even) p{color:#c42509;width:34ch;max-width:100%}
+.top{position:fixed;z-index:2;inset:0 0 auto;padding:clamp(18px,2.6vw,40px);pointer-events:none}section:last-child{height:100vh;height:100dvh}
+.m{font-weight:800;font-size:clamp(24px,3vw,46px);font-stretch:88%}
+</style><script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head><body>
+<canvas id="c" aria-hidden="true"></canvas><div class="top"><span>Backend engineer, IIT Kanpur</span><a href="mailto:prathammodi001@gmail.com">Email me</a></div>
+<h1 class="vh">Pratham Modi</h1>
+<main>
+<section data-w="PRATHAM"><div class="in"><p>A pile of cubes. From here it's my first name. Scroll to walk round it, or drag.</p></div></section>
+<section data-w="MODI"><div class="in"><p>Same cubes, other side. Nothing was added. You just moved.</p></div></section>
+<section data-w="DEPLOY"><div class="in"><p>From the front, it's a new version going live with zero downtime.</p></div></section>
+<section data-w="MIND"><div class="in"><p>From the side, it's watching: 10% of people first, then half, then all. It backs out by itself if errors climb. <a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></section>
+<section data-w="CONTEXT"><div class="in"><p>What one AI assistant knows about your code right now.</p></div></section>
+<section data-w="BRIDGE"><div class="in"><p>What lets a second one know it too, before they break each other's work. <a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></section>
+<section data-w="APEX"><div class="in"><p>The same invoice, arriving by Gmail, WhatsApp and Drive.</p></div></section>
+<section data-w="ONCE"><div class="in"><p>How many times it gets paid. Hackathon winner, 2024. <a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></section>
+<section data-w="C3IHUB"><div class="in"><p>Where I work, at IIT Kanpur, since July 2025. Before that, Playpower Labs: 500+ live tutoring sessions at once.</p></div></section>
+<section data-w="2M+"><div class="in"><p>Who it's for. Two million people on a national learning platform, up 99.9% of the time.</p></div></section>
+<section data-w="HELLO"><div class="in"><p class="m"><a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a></p><p class="links"><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></p></div></section>
+</main>
+<script type="module">
+import * as T from 'three';
+await document.fonts.load('900 100px Archivo').catch(()=>{});
+const secs=[...document.querySelectorAll('section')],W=secs.map(s=>s.dataset.w),ROWS=38,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Every cube has one fixed height and, for each word, one column. Seen along either axis only one column shows, so each side reads as its own word.
+const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});
+const words=W.map(w=>{c.width=420;c.height=ROWS;g.font=`900 ${ROWS/.7}px Archivo`;g.textAlign='center';g.fillText(w,210,ROWS);const d=g.getImageData(0,0,420,ROWS).data,r=[];let hi=0;for(let y=0;y<ROWS;y++){r[y]=[];for(let x=0;x<420;x++)if(d[(y*420+x)*4+3]>128){r[y].push(x-210);hi=Math.max(hi,Math.abs(x-210))}}return{r,hi}});
+const per=[];for(let y=0;y<ROWS;y++)per[y]=Math.max(...words.map(w=>w.r[y].length))*1.15|0;
+const N=per.reduce((a,b)=>a+b),Y=new Float32Array(N),U=words.map(()=>new Float32Array(N));{let i=0;for(let y=0;y<ROWS;y++)words.forEach((w,k)=>{const src=w.r[y].length?w.r[y]:[0],l=Array.from({length:per[y]},(_,j)=>src[j%src.length]);for(let j=l.length-1;j>0;j--){const q=Math.random()*(j+1)|0;[l[j],l[q]]=[l[q],l[j]]}l.forEach((v,j)=>{U[k][i+j]=v;Y[i+j]=ROWS/2-y-.5})}),i+=per[y]}
+const R=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+const S=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-900,900);S.background=new T.Color('#eceff3');
+const G=new T.InstancedBufferGeometry().copy(new T.BoxGeometry(1.02,1.02,1.02));G.instanceCount=N;const at=(n,a)=>G.setAttribute(n,new T.InstancedBufferAttribute(a,1).setUsage(T.DynamicDrawUsage));at('y',Y);at('a',U[0].slice());at('b',U[1].slice());
+const un={ra:{value:new T.Vector2()},rb:{value:new T.Vector2()}};
+const M=new T.ShaderMaterial({uniforms:un,vertexShader:`attribute float y,a,b;uniform vec2 ra,rb;varying vec3 col;void main(){vec2 h=a*ra+b*rb;vec3 n=abs(normal);col=n.y>.5?vec3(1.):n.z>.5?vec3(.007,.008,.012):vec3(.87,.037,.01);gl_Position=projectionMatrix*viewMatrix*vec4(position+vec3(h.x,y,h.y),1.);}`,fragmentShader:`varying vec3 col;void main(){gl_FragColor=vec4(col,1.);
+#include <colorspace_fragment>
+}`});const mesh=new T.Mesh(G,M);mesh.frustumCulled=false;S.add(mesh);
+const dir=k=>[[1,0],[0,-1],[-1,0],[0,1]][((k%4)+4)%4];let seg=-1;
+const set=k=>{seg=k;G.attributes.a.array.set(U[k]);G.attributes.b.array.set(U[k+1]);G.attributes.a.needsUpdate=G.attributes.b.needsUpdate=true;un.ra.value.set(...dir(k));un.rb.value.set(...dir(k+1))};
+let drag=0,dt=null,dv=0;const cv=R.domElement;cv.onpointerdown=e=>{dt=e.clientX-drag*innerWidth*-.9;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(dt!==null)drag=-(e.clientX-dt)/innerWidth/.9};cv.onpointerup=cv.onpointercancel=()=>dt=null;
+const size=()=>R.setSize(innerWidth,innerHeight,false);addEventListener('resize',size);size();
+let s=calm?0:-.0,t0=performance.now(),intro=calm?0:.55,last=t0;const E=x=>x*x*x*(x*(6*x-15)+10);
+R.setAnimationLoop(n=>{const d=Math.min(.05,(n-last)/1000);last=n;if(dt===null){dv+=(-drag*60-dv*13)*d;drag+=dv*d}else dv=0;intro*=Math.exp(-d*2.2);if(intro<.0004)intro=0;
+ const q=Math.min(scrollY/secs[0].offsetHeight,W.length-1);s+=(q-s)*(1-Math.exp(-d*9));if(Math.abs(q-s)<.0005)s=q;
+ const i=Math.floor(s),f=s-i;let v=i+E(Math.min(1,Math.max(0,(f-.28)/.62)))+drag+intro;v=Math.max(0,Math.min(W.length-1,v));
+ const k=Math.min(W.length-2,Math.floor(v)),t=v-k;if(k!==seg)set(k);const th=v*Math.PI/2,el=Math.sin(Math.PI*t)*.5;
+ cam.position.set(Math.sin(th)*Math.cos(el),Math.sin(el),Math.cos(th)*Math.cos(el)).multiplyScalar(300);cam.lookAt(0,0,0);
+ const a=innerWidth/innerHeight,wa=words[k].hi,wb=words[k+1].hi,hw=Math.max(wa+(wb-wa)*t,a>1?ROWS*.72*a:0)*1.1+Math.sin(Math.PI*t)*26,hh=hw/a;cam.left=-hw;cam.right=hw;cam.top=hh*.88;cam.bottom=-hh*1.12;cam.updateProjectionMatrix();R.render(S,cam)});
+</script><script src="base.js"></script></body></html>

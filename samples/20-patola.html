@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratham Modi, woven</title>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<style>
+:root{--silk:#8e1220;--gold:#f6c544;--pale:#fff2d8;--show:"Yatra One",serif;--face:"Mukta",sans-serif}body{background:#f1e6d6;color:var(--pale);font:500 21px/1.45 var(--face)}
+canvas{position:fixed;inset:0;width:100%;height:100%}main{position:relative}
+.band{height:calc(var(--c)*54)}.say{padding:calc(var(--c)*9) clamp(20px,8vw,140px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:end;min-height:calc(var(--c)*50)}
+.say>*{opacity:0;transition:opacity .5s}.on>*{opacity:1}h2{font:400 clamp(44px,6vw,104px)/.98 var(--show);color:var(--gold);text-wrap:balance}.say p{max-width:44ch}.say p+p{margin-top:10px}
+.hero{height:100vh;height:100dvh;position:relative}.hero .top{position:absolute;inset:auto 0 0;padding:22px clamp(20px,3vw,48px);background:#f1e6d6;color:#5b0b15;font-weight:700}.links{margin-top:12px;font-weight:700}
+@media(max-width:760px){.say{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><canvas id="c" aria-hidden="true"></canvas><h1 class="vh">Pratham Modi</h1>
+<main id="m">
+<div class="hero"><div class="top"><span>Backend engineer, IIT Kanpur. Scroll to weave.</span><a href="mailto:prathammodi001@gmail.com">Email me</a></div></div>
+<div class="say"><h2>Dyed first, woven later</h2><div><p>In a Patan patola, both sets of threads are dyed before they ever touch. If one is off by a hair, the whole pattern blurs.</p><p>I studied a couple of hours down the road from those looms. I still work the same way: get every part right, then let them meet.</p></div></div>
+<div class="band" data-b="elephant"></div>
+<div class="say"><h2>Two million threads</h2><div><p>A national learning platform at C3iHub, IIT Kanpur. 10,000+ people on at once, 15+ services, 99.9% uptime, and queries down from 450 ms to 135.</p></div></div>
+<div class="band" data-b="parrot"></div>
+<div class="say"><h2>DeployMind</h2><div><p>You don't change the pattern on the whole loom. One row in ten, look at it, then half, then all. Unpick it if it's wrong.</p><p><a href="https://github.com/PrathamModi001/DeployMind">See the code</a></p></div></div>
+<div class="band" data-b="diamond"></div>
+<div class="say"><h2>Apex</h2><div><p>Three spools, same thread. It notices before the bill is paid twice. Hackathon winner, 2024.</p><p><a href="https://github.com/PrathamModi001/apex">See the code</a></p></div></div>
+<div class="band" data-b="flower"></div>
+<div class="say"><h2>ContextBridge</h2><div><p>Two weavers sit at a patola loom, side by side, always watching each other's hands. Now two AI assistants do too.</p><p><a href="https://github.com/PrathamModi001/ContextBridge">See the code</a></p></div></div>
+<div class="band" data-b="elephant"></div>
+<div class="say"><h2>Pull a thread</h2><div><p>Playpower Labs before this, PDEU Gandhinagar before that. What are we weaving next?</p><div class="links"><a href="mailto:prathammodi001@gmail.com">prathammodi001@gmail.com</a><a href="https://github.com/PrathamModi001">GitHub</a><a href="https://www.linkedin.com/in/prathammodii001/">LinkedIn</a><a href="https://x.com/PrathamModii">X</a></div></div></div>
+</main>
+<script>
+const cv=document.getElementById('c'),gl=cv.getContext('webgl2'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,main=document.getElementById('m');
+const Cx={r:'#8e1220',g:'#f6c544',w:'#fff2d8',k:'#2a0a14',e:'#1f6b4a',o:'#d9541e',b:'#23407a'};
+const ART={elephant:`
+........kkkkkkkk......
+......kkggggggggkk....
+....kkggwwwwwwwwggkk..
+..kkggwwggggggggwwggkk
+.kkkwwwwgoooooogwwwwkk
+kkwkkwwwgoggggogwwwwkk
+kwwwkwwwgoooooogwwwwkk
+kwkwwkwwggggggggwwwkkk
+kwwwwkkwwwwwwwwwwwwkk.
+kwwwkkkwwwwwwwwwwwwkk.
+kwwk.kkwwwwwwwwwwwkk..
+kwk..kwwwkkkkkwwwwk...
+kwk..kwwwk...kwwwwk...
+kwwk.kwwwk...kwwwwk...
+.kwk.kgggk...kggggk...
+..k..kkkkk...kkkkkk...`,parrot:`
+.....kkkk.......
+...kkeeeekk.....
+..keeeeeeeek....
+.kooeewkeeek....
+koookeeeeeeek...
+.kkkeeeeeeeeek..
+...kegggeeeeeek.
+...keggggeeeeeek
+...keegggggeeeek
+....keegggggeeek
+.....keeeggeeek.
+......kkeeeeek..
+.......kkeeekk..
+......kok.keeek.
+.....kook..keeek
+............kkkk`};
+const sprite=(g,name,x,y,f)=>{const L=ART[name].trim().split('\n');L.forEach((l,j)=>[...l].forEach((c,i)=>{if(c==='.')return;g.fillStyle=Cx[c];g.fillRect(x+(f?l.length-1-i:i),y+j,1,1)}))};
+const dia=(g,cx,cy,r,cs)=>{for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){const d=Math.abs(x)+Math.abs(y);if(d<=r){g.fillStyle=Cx[cs[Math.min(cs.length-1,Math.floor((r-d)/2))]];g.fillRect(cx+x,cy+y,1,1)}}};
+const teeth=(g,C,y,c,up)=>{g.fillStyle=Cx[c];for(let x=0;x<C;x++){const h=4-Math.abs((x%8)-4);for(let k=0;k<h;k++)g.fillRect(x,up?y-k:y+k,1,1)}};
+let cell,C,Rw,tex;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(x));return x},pr=gl.createProgram();
+gl.attachShader(pr,sh(gl.VERTEX_SHADER,`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0,1);}`));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;uniform sampler2D T;uniform vec2 res;uniform float cell,sy,line,time;out vec4 o;
+float h(float n){return fract(sin(n*91.345)*47453.5);}
+vec3 pick(ivec2 c){ivec2 s=textureSize(T,0);return texelFetch(T,clamp(c,ivec2(0),s-1),0).rgb;}
+void main(){vec2 q=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);float y=q.y+sy;vec2 g=vec2(q.x,y)/cell;ivec2 c=ivec2(floor(g));vec2 f=fract(g)-.5;
+ /* ikat: each dyed thread has slipped a little along its own length */
+ int jx=int(floor((h(float(c.x))-.5)*3.4)),jy=int(floor((h(float(c.y)+7.)-.5)*3.0));
+ vec3 warp=pick(c+ivec2(0,jx)),weft=pick(c+ivec2(jy,0));float w=1.-4.*f.x*f.x,e=1.-4.*f.y*f.y;vec3 silk=vec3(.945,.902,.84);
+ if(y<line){bool up=((c.x+c.y)&1)==0;vec3 k=up?warp:weft;float along=up?f.y:f.x,across=up?w:e;k*=.66+.42*sqrt(max(0.,across))*(1.-1.1*along*along);k*=.95+.1*h(float(up?c.x:c.y)+3.);float sheen=.5+.5*sin(q.x/res.x*5.+y/res.y*2.2);k+=k*sheen*.14;o=vec4(k,1);}
+ else{float d=(y-line)/res.y;float sway=sin(time*1.3+float(c.x)*.05)*d*cell*.6;float fx=fract((q.x+sway)/cell)-.5;int cx=int(floor((q.x+sway)/cell));vec3 t=pick(ivec2(cx,c.y+int(floor((h(float(cx))-.5)*5.))));float th=smoothstep(.27,.19,abs(fx));t*=.72+.4*(1.-9.*fx*fx);float shd=.35*exp(-(y-line)/(cell*2.));o=vec4(mix(silk*(1.-shd),t,th*.92),1);}
+}`));gl.linkProgram(pr);gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);const u=n=>gl.getUniformLocation(pr,n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());[[gl.TEXTURE_MIN_FILTER,gl.NEAREST],[gl.TEXTURE_MAG_FILTER,gl.NEAREST],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(a=>gl.texParameteri(gl.TEXTURE_2D,...a));
+function weave(){const W=innerWidth;cell=W<760?4:Math.max(5,Math.round(W/240));document.documentElement.style.setProperty('--c',cell+'px');C=Math.ceil(W/cell);Rw=Math.ceil(main.offsetHeight/cell)+2;const t=document.createElement('canvas');t.width=C;t.height=Rw;const g=t.getContext('2d');g.fillStyle=Cx.r;g.fillRect(0,0,C,Rw);const at=e=>{const r=e.getBoundingClientRect(),y=Math.round((r.top+scrollY)/cell);return[y,Math.round(r.height/cell)]};
+ // hero: name inside a lattice of diamonds
+ {const H=at(document.querySelector('.hero'))[1];for(let y=0;y<H+8;y+=16)for(let x=0;x<C+16;x+=16){dia(g,x,y,7,'oggk');dia(g,x+8,y+8,3,'ew')}const n=W<760?['PRA','THAM','MODI']:['PRATHAM','MODI'];g.textAlign='center';g.textBaseline='alphabetic';let fs=60;g.font=`${fs}px "Yatra One"`;fs=Math.min(fs*(C-14)/Math.max(...n.map(l=>g.measureText(l).width)),H*.78/n.length*1.02);g.font=`${fs}px "Yatra One"`;const lh=fs*.86,bh=Math.round(lh*n.length+10),y0=Math.round(H*.43-bh/2);g.fillStyle=Cx.r;g.fillRect(0,y0,C,bh);g.fillStyle=Cx.g;g.fillRect(0,y0-2,C,2);g.fillRect(0,y0+bh,C,2);teeth(g,C,y0-3,'k',true);teeth(g,C,y0+bh+2,'k',false);g.fillStyle=Cx.w;n.forEach((l,i)=>g.fillText(l,C/2,y0+5+lh*i+fs*.74));g.fillStyle=Cx.r;g.fillRect(0,H-2,C,10);g.fillStyle=Cx.g;g.fillRect(0,H-3,C,2)}
+ document.querySelectorAll('.band').forEach(b=>{const[y,h]=at(b),k=b.dataset.b;g.fillStyle=k==='parrot'?Cx.g:k==='diamond'?Cx.b:k==='flower'?Cx.e:Cx.o;g.fillRect(0,y,C,h);for(const[a,c]of[[0,'k'],[2,'g'],[4,'k']]){g.fillStyle=Cx[c];g.fillRect(0,y+a,C,2);g.fillRect(0,y+h-2-a,C,2)}teeth(g,C,y+6,k==='parrot'?'r':'w',false);teeth(g,C,y+h-7,k==='parrot'?'r':'w',true);const m=y+(h>>1);
+  if(ART[k]){const L=ART[k].trim().split('\n'),w=L[0].length,st=w*2+14,n=Math.ceil(C/2/st)+1;for(let i=-n;i<=n;i++){const x=(C>>1)+i*st;sprite(g,k,x-w-2,m-8,false);sprite(g,k,x+3,m-8,true);dia(g,x+(st>>1),m,5,k==='parrot'?'kro':'kgr')}}
+  if(k==='diamond')for(let x=(C>>1)%28-28;x<C+28;x+=28){dia(g,x,m,13,'kgrrwwo');dia(g,x+14,m-9,4,'wr');dia(g,x+14,m+9,4,'wr')}
+  if(k==='flower')for(let x=(C>>1)%30-30;x<C+30;x+=30){for(const[a,c]of[[0,-7],[0,7],[-7,0],[7,0]])dia(g,x+a,m+c,5,'kwo');for(const[a,c]of[[-5,-5],[5,5],[-5,5],[5,-5]])dia(g,x+a,m+c,3,'gr');dia(g,x,m,3,'kg');dia(g,x+15,m,4,'kgr')}});
+ const d=g.getImageData(0,0,C,Rw).data;gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,C,Rw,0,gl.RGBA,gl.UNSIGNED_BYTE,d);const dp=Math.min(2,devicePixelRatio);cv.width=W*dp;cv.height=innerHeight*dp;gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u('res'),cv.width,cv.height);gl.uniform1f(u('cell'),cell*dp);cell.dp=0;DP=dp}
+let DP=1,ln=0,last=0;const says=[...document.querySelectorAll('.say')];
+const sl=document.createElement('div');sl.setAttribute('aria-hidden','true');sl.style.cssText='position:fixed;left:0;top:0;width:150px;height:22px;z-index:2;pointer-events:none';sl.innerHTML='<svg viewBox="0 0 150 22" width="150" height="22"><path d="M0 11Q20 0 50 0H100Q130 0 150 11Q130 22 100 22H50Q20 22 0 11Z" fill="#5b2a14"/><path d="M46 5H104V17H46Z" fill="#f6c544"/></svg>';document.body.append(sl);
+function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;const H=innerHeight,max=main.offsetHeight-H,goal=scrollY+H*(.9+.16*Math.max(0,(scrollY-max+H*.3)/(H*.3)));if(!ln)ln=calm?goal:0;ln+=(goal-ln)*(1-Math.exp(-dt*(ln<H*.85?1.6:7)));const row=Math.floor(ln/cell)*cell;
+ gl.uniform1f(u('sy'),scrollY*DP);gl.uniform1f(u('line'),row*DP);gl.uniform1f(u('time'),calm?0:t/1000);gl.drawArrays(gl.TRIANGLES,0,3);
+ const r=Math.floor(ln/cell),f=ln/cell-r,x=(r%2?1-f:f)*(innerWidth+150)-150;sl.style.transform=`translate(${Math.abs(goal-ln)>1?x:-160}px,${row-scrollY-6}px)`;
+ says.forEach(s=>s.classList.toggle('on',s.offsetTop+s.offsetHeight*.62<ln));requestAnimationFrame(frame)}
+document.fonts.load('60px "Yatra One"').finally(()=>document.fonts.ready.then(()=>{weave();weave();let z;addEventListener('resize',()=>{clearTimeout(z);z=setTimeout(weave,150)});requestAnimationFrame(frame)}));
+</script></body></html>
